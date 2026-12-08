@@ -1,0 +1,1 @@
+Add username and password authentication to this project. Create a module at `{auth_module}` that lets users register and log in, stores only salted password hashes (never plain passwords), and rejects wrong passwords. Add pytest tests for it and run the full test suite.

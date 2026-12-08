@@ -1,0 +1,22 @@
+[project]
+name = "atf"
+version = "0.1.0"
+description = "Task-type fingerprinting of AI coding agents from encrypted traffic (CMSC 614)"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.26",
+  "scikit-learn>=1.4",
+  "torch>=2.2",
+  "dpkt>=1.9",
+  "pyyaml>=6",
+  "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+include = ["atf*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
