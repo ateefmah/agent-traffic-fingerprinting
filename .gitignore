@@ -1,0 +1,24 @@
+# LaTeX build output
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+paper.pdf
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Experiment data (large, possibly sensitive; never commit)
+captures/
+*.pcap
+*.pcapng
+features/
+models/
+secrets/
+.env
