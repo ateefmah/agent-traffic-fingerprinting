@@ -1,0 +1,879 @@
+%=====================================================================
+%  CMSC 614 — Inferring AI Coding-Agent Tasks from Encrypted Traffic
+%  Official USENIX template (usenix-2020-09.sty).
+%
+%  Every number, table and figure in this paper is generated from the
+%  results files by `python -m atf report` (or `make report`):
+%    generated/results.tex   macros such as \BestAcc
+%    generated/tab_*.tex      tables
+%    figures/*.pdf            figures
+%  Do not type numbers into this file. If the results came from the
+%  synthetic generator, a red banner is printed automatically.
+%=====================================================================
+
+\documentclass[letterpaper,twocolumn,10pt]{article}
+\usepackage{usenix-2020-09}
+\usepackage{graphicx}
+\usepackage{booktabs}
+
+\IfFileExists{generated/results.tex}{\input{generated/results.tex}}{%
+  \errmessage{generated/results.tex is missing. Run `make report` (real data)
+  or `make demo` (synthetic test data) first}}
+
+\newcommand{\databanner}{\ifSyntheticData
+  \begin{center}\fcolorbox{red}{red!6}{\parbox{0.92\columnwidth}{\centering
+  \color{red!70!black}\small\textbf{SYNTHETIC TEST DATA.} These results come
+  from the pipeline's synthetic trace generator, not from captured agent
+  traffic. They test the code; they are not findings.}}\end{center}\fi}
+
+\title{\textbf{Inferring AI Coding-Agent Tasks from Encrypted Traffic}}
+\author{
+{\rm Harshil Agarwal}\\ University of Maryland
+\and
+{\rm Ateef Mahmud}\\ University of Maryland
+}
+
+\begin{document}
+\maketitle
+\databanner
+
+%------------------------------ Abstract -----------------------------
+\begin{abstract}
+AI coding agents talk to model servers over encrypted channels, yet the
+shape of that traffic (packet sizes, timing, direction, and volume)
+stays visible to anyone on the network path. Prior work shows that this
+metadata leaks the topic of a chatbot conversation and the identity of
+an LLM agent, but not whether it leaks \emph{what a coding agent is
+doing}. We capture \NumSessions{} encrypted sessions of Claude Code
+running four software-engineering tasks (debugging, refactoring, writing
+tests, and adding authentication) on \NumRepos{} open-source
+repositories. Testing only on repositories the classifier has never
+seen, the best classifier, a \BestModel, identifies the task with
+\BestAcc\% accuracy, against 25\% for random guessing and \AccLogreg\%
+for a baseline that sees only total bytes and session length.
+\ifHypothesisSupported
+Metadata therefore reveals the task\ifTimingDominates, and most of the
+signal comes from how a session is arranged in time rather than from
+its total size\fi.
+\else
+This does not clear our preregistered bar for showing that metadata
+reveals the task.
+\fi
+We then simulate three families of defenses and retrain the attacker on
+defended traffic. The strongest setting we tested, \LowestDefense, holds
+the attack to \LowestDefenseAcc\% at \LowestDefenseBw\% bandwidth and
+\LowestDefenseLat\% latency overhead.
+\end{abstract}
+
+%=====================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Developers increasingly hand whole software tasks to AI coding agents.
+An agent such as Claude Code reads a repository, calls a large language
+model, runs tools such as tests and file edits, sends the results back
+to the model, and repeats until the task is done. All of this traffic
+is protected by TLS, so it is tempting to assume an outside observer
+learns nothing beyond the fact that a developer is using an AI tool.
+
+Encryption hides content but not shape. Decades of website
+fingerprinting research show that packet sizes, directions, and timing
+reveal which page a user loads, even over Tor~\cite{panchenko2011,df}.
+The same is true of LLM chat: streamed tokens leak response
+text~\cite{weiss}, and packet patterns leak conversation
+topics~\cite{whisperleak}. Agents should leak even more, because their
+traffic is organized into rounds that mirror the agent's plan: one
+round per model call, with tool results uploaded in between.
+
+What remains open is whether this structure reveals the specific
+\emph{task} a coding agent is performing. AgentPrint~\cite{agentprint}
+fingerprints which agent a user is talking to, and Pouryousef et
+al.~\cite{pouryousef} classify prompt categories across cloud LLM
+services, but both treat coding as one broad category. Task type
+matters on its own. Knowing that a company's developers are adding
+authentication to a service tells an observer where a new attack
+surface is about to appear, and a burst of debugging hints at an
+incident in progress.
+
+We run Claude Code through four fixed tasks on \NumRepos{}
+repositories, capture \NumSessions{} sessions, and train four
+classifiers that see only encrypted metadata. We evaluate on
+repositories held out from training, so a classifier must learn the
+task and not the code base. We then apply padding, shaping, and
+constant-rate defenses and retrain the attacker on defended traffic to
+measure what protection costs.
+
+\vspace{0.5em}
+\noindent\textbf{Contributions.} In summary:
+\begin{itemize}
+  \item We test whether task type leaks from encrypted coding-agent
+        traffic. On unseen repositories the best classifier reaches
+        \BestAcc\% accuracy (95\% CI \BestCILow--\BestCIHigh\%), where
+        random guessing gives 25\%.
+  \item We measure the cost of hiding the leak against an adaptive
+        attacker, with defense parameters re-tuned for agent traffic,
+        which differs sharply from the web traffic these defenses were
+        designed for.
+  \item We release the full pipeline: task preparation, capture
+        harness, analysis, and the scripts that generate every number
+        and figure in this paper.
+\end{itemize}
+
+%=====================================================================
+\section{Background}
+\label{sec:background}
+
+\paragraph{Website fingerprinting.}
+In website fingerprinting (WF), a passive attacker records encrypted
+traffic for a set of known pages, trains a classifier on per-session
+metadata, and later labels a victim's session by which page it most
+resembles. The closed-world version assumes the victim visits one of
+the trained pages. Our attack keeps this setup and changes only the
+label: instead of a page, the class is one of four coding tasks.
+
+\paragraph{Why agent traffic has a shape.}
+A coding agent works in rounds. In each round the client uploads the
+conversation so far (system prompt, tool definitions, prior messages,
+and the latest tool output) and the server streams back a response as
+server-sent events, often one small event per few tokens. The response
+may end in a tool call, such as reading a file or running tests. The
+agent runs the tool locally and starts the next round. This gives three
+visible patterns. Each round is an upload burst followed by a slow
+download stream. Uploads grow from round to round as the history
+accumulates. Pauses between rounds reflect local tool execution, such
+as a test suite running. Different tasks plausibly produce different
+numbers of rounds, different growth in context, and different pauses,
+and TLS hides none of these.
+
+%=====================================================================
+\section{Methodology}
+\label{sec:methodology}
+
+This section describes the protocol, which we froze (configuration,
+repositories, and prompts, with their hashes committed) before
+collecting any data. We define the attacker (\S\ref{sec:threat}),
+describe data collection (\S\ref{sec:data}), features and classifiers
+(\S\ref{sec:features}--\S\ref{sec:eval}), and defenses
+(\S\ref{sec:defense}), and end with our ethics plan
+(\S\ref{sec:ethics}) and the result that would prove our hypothesis
+wrong (\S\ref{sec:falsify}).
+
+%---------------------------------------------------------------------
+\subsection{Threat Model}
+\label{sec:threat}
+
+The attacker is a passive observer on the network path between a
+developer and a model server, such as an ISP, a campus IT group, or
+someone on the same coffee-shop Wi-Fi. The attacker sees encrypted
+(TLS) packets and can record their sizes, timing, direction, and
+counts, plus the unencrypted server name in each TLS handshake. The
+attacker cannot decrypt traffic, change it, or run code on either
+machine.
+
+We make three assumptions. First, the attacker knows which agent and
+model the developer uses, and has trained on their own runs of that
+same agent. Second, the attacker can cut the traffic into one session
+per task. Third, the attacker picks from a small, known set of four
+tasks. These assumptions favor the attacker, so our results are an
+upper bound on what a real attacker could do~\cite{juarez2014}.
+
+%---------------------------------------------------------------------
+\subsection{Agent, Tasks, and Data Collection}
+\label{sec:data}
+
+\paragraph{Agent and model.}
+We study Claude Code, Anthropic's command-line coding agent, running
+\AgentModel{} at its default effort setting. We pin one release of the
+agent in a container image and record the version on every run, so an
+update cannot change the traffic partway through the study. Claude Code
+sends requests from the developer's machine directly to Anthropic's
+API. Runs use a Claude subscription rather than API credits; this
+affects only billing, not the traffic.
+
+\paragraph{Tasks and repositories.}
+We use four task types (Table~\ref{tab:tasks}) and \NumRepos{} small
+open-source Python repositories with permissive licenses and pytest
+suites, each pinned to a commit (Table~\ref{tab:repos}). For each
+repository, one module is the target of the debugging, refactoring, and
+test-writing tasks. A script builds one starting copy per task and
+verifies it before it is used. For debugging, it plants a single
+operator or constant change in the module and keeps the first
+candidate, in a seeded random order, that makes between 1 and 30 tests
+fail. For refactoring, it renames local variables to opaque names and
+strips comments, which preserves behavior; the full test suite must
+still pass. For writing tests, it deletes the module's test file, and
+the rest of the suite must still pass. For adding authentication, it
+checks that no authentication module exists. Each task has one fixed
+prompt. Tests that already fail at the pinned commit are recorded and
+ignored when judging whether a run succeeded.
+
+\begin{table}[t]
+  \centering
+  \caption{The four tasks. Each repository has one starting copy per
+  task, and each task has one fixed prompt.}
+  \label{tab:tasks}
+  \small
+  \begin{tabular}{@{}p{0.2\columnwidth}p{0.33\columnwidth}p{0.37\columnwidth}@{}}
+    \toprule
+    \textbf{Task} & \textbf{Starting copy} & \textbf{Agent is asked to} \\
+    \midrule
+    Debugging     & One planted bug that fails a test
+                  & Find and fix the bug \\
+    Refactoring   & Working but obfuscated module
+                  & Make it readable without changing behavior \\
+    Writing tests & Module with its test file removed
+                  & Write tests for the module \\
+    Adding auth   & No authentication code
+                  & Add username and password login with hashed passwords \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[t]
+  \centering
+  \caption{Repositories and the module each task targets.}
+  \label{tab:repos}
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \input{generated/tab_repos.tex}
+\end{table}
+
+\paragraph{Capture setup.}
+Each run starts in a fresh container on its own Docker network. The
+harness installs the project, then starts \texttt{tcpdump} on that
+network's host-side bridge interface, so the capture holds only this
+container's traffic and never the traffic of the machine running the
+experiment. It then runs the agent non-interactively with a 30-minute
+limit. After the agent exits, the harness disconnects the network and
+runs a checker inside the container that decides whether the task was
+completed. We keep only TCP flows whose TLS server name matches the
+model API (\texttt{api.anthropic.com}) and merge them in time order.
+After extraction, stored captures are cut to packet headers. Runs are
+grouped into rounds, each containing one run of every (repository,
+task) pair in a shuffled order, so time of day and server load do not
+line up with any task, and stopping early still leaves balanced data.
+We collected \RunsPerPair{} runs per pair, for \NumSessions{} sessions.
+A run that hits a subscription usage limit is discarded and repeated
+after the limit resets; other failures are retried up to twice.
+
+%---------------------------------------------------------------------
+\subsection{Feature Extraction}
+\label{sec:features}
+
+Each session becomes a sequence of packets, each with a time and a
+signed size (positive for upload). We use only packets that carry data.
+From the sequence we compute four groups of features:
+\begin{enumerate}
+  \item \textbf{Raw sequence.} The signed size and log inter-arrival
+        time of each packet, in order.
+  \item \textbf{Totals.} Bytes sent, bytes received, session length,
+        and packet counts.
+  \item \textbf{Bursts.} Runs of same-direction packets less than
+        50\,ms apart, summarized by count, mean, spread, maximum and
+        percentiles of their sizes.
+  \item \textbf{Round structure.} Segments separated by idle gaps of at
+        least $g$ seconds, which correspond to model calls. We use the
+        number of rounds, the pauses between them, upload and download
+        bytes per round, the slope of upload size across rounds, and
+        bytes downloaded in the final third. The threshold $g$ is chosen
+        per fold on validation data from \{0.5, 1, 2\}\,s; the most common
+        choice was \RoundGap\,s.
+\end{enumerate}
+
+%---------------------------------------------------------------------
+\subsection{Classifiers}
+\label{sec:classifiers}
+
+Each session is one example, labeled with its task. We use four
+classifiers:
+\begin{enumerate}
+  \item \textbf{Baseline.} Logistic regression on log bytes sent, log
+        bytes received, and log session length only. If it matches the
+        others, the leak is only ``big task versus small task.''
+  \item \textbf{Random forest.} 300 trees on the totals, burst and
+        round features, following $k$-fingerprinting~\cite{kfp}. Its
+        feature importances show which features leak the most.
+  \item \textbf{CNN.} A convolutional network in the style of Deep
+        Fingerprinting~\cite{df} on the raw sequence, cut or padded to
+        its first 5{,}000 packets, trained with Adam and cross-entropy
+        and stopped early on validation accuracy.
+  \item \textbf{TAM-CNN.} The same network on a traffic aggregation
+        matrix (packet counts per 0.25\,s slot and direction), the
+        representation of the robust attack of Shen et
+        al.~\cite{rf}, which is designed to survive defenses.
+\end{enumerate}
+Settings such as the logistic regression penalty and the forest's
+feature sampling are chosen on a validation repository; the final
+classical models are refit on training plus validation data. Random
+guessing gives 25\% accuracy for four tasks.
+
+%---------------------------------------------------------------------
+\subsection{Evaluation}
+\label{sec:eval}
+
+To keep classifiers from learning repository-specific patterns, we
+split the data by repository. The \NumRepos{} repositories are shuffled
+once and divided into \NumFolds{} groups. In each fold, one group is the
+test set, one repository from the next group is the validation set, and
+the rest are training data. Every repository is tested exactly once,
+and no test repository is used for training, tuning, or early stopping.
+Pooling the folds gives one prediction per session.
+
+We report accuracy with 95\% bootstrap confidence intervals, macro-F1,
+and confusion matrices. We compare the best classifier to the baseline
+with a paired bootstrap on the same sessions. We test how early a task
+is visible by training and testing on the first 10\%, 25\%, and 50\% of
+each session's duration. For comparison only, we also report a split
+that ignores repositories.
+
+%---------------------------------------------------------------------
+\subsection{Defenses and Overhead}
+\label{sec:defense}
+
+We simulate one defense from each family on the recorded sequences.
+All three carry data in fixed \CellBytes-byte cells. Agent traffic
+differs sharply from the web traffic these defenses were designed for:
+uploads are large because the whole conversation is resent every
+round, downloads are slow streams of small events, and sessions contain
+long idle pauses. Web-sized cells would therefore cost a lot before any
+dummy traffic is added, and we re-tuned each defense's parameters for
+agent sessions. For each setting we measure bandwidth overhead (extra
+bytes, in percent) and latency overhead (extra time until the last real
+byte arrives, in percent).
+
+\paragraph{Padding.}
+FRONT-style padding~\cite{front} adds a random number of dummy cells in
+each direction at times drawn from a Rayleigh distribution, so noise
+concentrates near the start of a session. It adds no delay.
+
+\paragraph{Shaping.}
+RegulaTor-style shaping~\cite{regulator} sends download cells at a rate
+that jumps after a burst of traffic and then decays, with dummy cells
+when the queue is empty. Upload cells are paced by the download stream
+and delayed by at most a fixed bound.
+
+\paragraph{Constant rate.}
+Tamaraw-style shaping~\cite{tamaraw} sends cells in both directions at
+fixed rates, with dummies when idle, and pads the cell count to a
+multiple of 100. It is the strong but expensive upper bound.
+
+\paragraph{Adaptive attacker.}
+For every defense setting, we retrain the random forest, the CNN, and
+the TAM-CNN on defended traffic and report the strongest of the three,
+since an attacker who knows the defense is the fair
+test~\cite{sokdef}. We also report a naive attacker trained on
+undefended traffic and tested on defended traffic.
+
+%---------------------------------------------------------------------
+\subsection{Ethics and Safety}
+\label{sec:ethics}
+
+This study involves no human subjects. All traffic comes from our own
+machines, our own account, and scripted prompts, so IRB review is not
+required. We capture only the bridge interface of containers we start
+and never capture shared or campus networks. We use only open-source
+code with no secrets, and the agent's credential is kept out of the
+working directory and deleted from disk once the container starts. We
+stay within the subscription's usage limits and never work around
+them. Stored captures hold packet headers only. If we find a real leak,
+we will tell the vendor before publishing details. We release code and
+extracted features, and include defenses so the work helps defenders as
+well as attackers.
+
+%---------------------------------------------------------------------
+\subsection{Hypothesis and Falsification}
+\label{sec:falsify}
+
+Our hypothesis is that encrypted-traffic metadata reveals the type of
+task a coding agent is running. \textbf{The hypothesis is false if, on
+repositories the classifier has never seen, the best classifier's 95\%
+confidence interval does not lie above random guessing (25\% for four
+tasks), or its paired advantage over the baseline that sees only total
+bytes and session length does not lie above zero.}
+
+%=====================================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{What the Sessions Look Like}
+
+Table~\ref{tab:stats} summarizes the sessions by task.
+\ifUploadsExceed
+Uploads exceed downloads for every task, because each round resends the
+full conversation history while downloads are streamed tokens.
+\fi
+The agent completed its task in
+\SuccessMin\% to \SuccessMax\% of runs, depending on the task; we keep
+unsuccessful runs, since an observer cannot tell them apart in advance.
+
+\begin{table}[t]
+  \centering
+  \caption{Sessions per task: median duration (10th--90th percentile),
+  median number of rounds, median traffic, and the share of runs in
+  which the checker judged the task complete.}
+  \label{tab:stats}
+  \footnotesize
+  \setlength{\tabcolsep}{2.5pt}
+  \input{generated/tab_stats.tex}
+\end{table}
+
+\subsection{Attack Results}
+
+Table~\ref{tab:attack} gives accuracy on held-out repositories. The
+best classifier, the \BestModel, reaches \BestAcc\% (95\% CI
+\BestCILow--\BestCIHigh\%), against 25\% for random guessing. The
+baseline that sees only total bytes and session length reaches
+\AccLogreg\%. The best classifier's advantage over it is
+\DiffVsBaseline{} points (95\% CI \DiffCILow{} to \DiffCIHigh).
+\ifHypothesisSupported
+Both conditions in \S\ref{sec:falsify} hold, so the hypothesis is
+supported.
+\else
+At least one condition in \S\ref{sec:falsify} fails, so the hypothesis
+is not supported by this data.
+\fi
+
+\begin{table}[t]
+  \centering
+  \caption{Task classification on unseen repositories (\NumFolds{}
+  repository-grouped folds pooled, \NumSessions{} sessions). Accuracy
+  with 95\% bootstrap CI, and macro-F1. Random guessing: 25\%.}
+  \label{tab:attack}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \input{generated/tab_attack.tex}
+\end{table}
+
+\paragraph{Which tasks get confused.}
+Figure~\ref{fig:confusion} shows the best classifier's confusion
+matrix. The task identified most reliably is \EasiestTask{} and the
+least reliably is \HardestTask. The most common error is labeling
+\ConfOneTrue{} as \ConfOnePred{} (\ConfOnePct\% of \ConfOneTrue{}
+sessions), followed by \ConfTwoTrue{} as \ConfTwoPred{}
+(\ConfTwoPct\%).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\columnwidth]{figures/confusion.pdf}
+  \caption{Confusion matrix of the best classifier, pooled over the
+  repository folds. Each row sums to 100\%.}
+  \label{fig:confusion}
+\end{figure}
+
+\paragraph{What leaks.}
+The random forest's importance scores, averaged over folds, rank the
+\TopFeatureOne{} (\TopFeatureOneImp), the \TopFeatureTwo{}
+(\TopFeatureTwoImp), and the \TopFeatureThree{} (\TopFeatureThreeImp)
+highest. By group, round-structure features account for \ImpRounds{} of
+the total importance, burst features for \ImpBursts, and totals for
+\ImpTotals.
+
+\paragraph{Why splitting by repository matters.}
+If sessions are split at random, so that the same repository appears in
+both training and test data, CNN accuracy becomes \RandomSplitCnn\%
+(\RandomSplitGapCnn{} points from the repository split) and random
+forest accuracy becomes \RandomSplitRf\% (\RandomSplitGapRf{} points).
+A positive gap means the classifier partly learns the repository rather
+than the task, which a random split would hide.
+
+\paragraph{How early the task is visible.}
+Figure~\ref{fig:early} shows accuracy when classifiers see only the
+start of each session. With the first 10\% of a session the CNN reaches
+\PrefixCnnOneZero\%, with a quarter \PrefixCnnTwoFive\%, and with half
+\PrefixCnnFiveZero\%, against \PrefixCnnOneZeroZero\% for the full
+session.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/early.pdf}
+  \caption{Accuracy when only the first part of each session (by time)
+  is observed. Models are trained and tested on the same prefix.}
+  \label{fig:early}
+\end{figure}
+
+\subsection{Defense Results: Accuracy vs.\ Overhead}
+
+Figure~\ref{fig:defense} and Table~\ref{tab:defense} show each defense
+setting's cost and the accuracy of the strongest retrained attacker.
+The setting that lowers accuracy the most is \LowestDefense, at
+\LowestDefenseAcc\% with \LowestDefenseBw\% bandwidth and
+\LowestDefenseLat\% latency overhead.
+\ifCheapDefense
+Among settings costing at most 50\% bandwidth and 25\% latency, the
+most effective is \CheapDefense, which holds the attack to
+\CheapDefenseAcc\% at \CheapDefenseBw\% bandwidth and
+\CheapDefenseLat\% latency overhead.
+\else
+No setting costing at most 50\% bandwidth and 25\% latency reduced the
+attack appreciably.
+\fi
+Retraining matters: against \NaiveGapDefense, an attacker trained on
+undefended traffic reaches only \NaiveGapNaive\%, which would suggest
+the defense works, but the retrained attacker reaches
+\NaiveGapAdaptive\%.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.85\textwidth]{figures/defense.pdf}
+  \caption{Accuracy of the strongest retrained attacker against each
+  defense setting. Left: bandwidth overhead. Right: latency overhead.
+  Points at zero overhead are the undefended result. The dotted line
+  is random guessing.}
+  \label{fig:defense}
+\end{figure*}
+
+\begin{table}[t]
+  \centering
+  \caption{Defense settings: overheads, and accuracy of a naive
+  attacker (trained on undefended traffic) and of the strongest
+  adaptive attacker (retrained on defended traffic).}
+  \label{tab:defense}
+  \small
+  \setlength{\tabcolsep}{3pt}
+  \input{generated/tab_defense.tex}
+\end{table}
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Website fingerprinting.}
+A passive observer can guess which page a user loads over an encrypted
+channel such as Tor, using only packet sizes, directions, and timing. Early attacks paired hand-built features with
+standard classifiers. Panchenko et al.~\cite{panchenko2011} used a
+support vector machine over burst and volume features, and later work
+improved the features and classifiers through edit-distance
+kernels~\cite{cai2012}, a weighted $k$-nearest-neighbor
+attack~\cite{wang2014}, random forests in
+$k$-fingerprinting~\cite{kfp}, and cumulative packet-size features at
+Internet scale~\cite{cumul}. Deep learning then removed the need to
+design features by hand. Rimmer et al.~\cite{awf} trained neural
+networks on raw traces, and Deep Fingerprinting~\cite{df} reached 98\%
+accuracy on undefended Tor traffic with a convolutional network, while
+also beating defenses that earlier attacks could not. Later attacks
+added packet timing~\cite{varcnn,tiktok} and more robust inputs. Shen
+et al.~\cite{rf} aggregate direction and timing into a traffic matrix
+that holds accuracy above 90\% even against defenses, which makes it a
+strong adaptive attacker to test against. A separate line asks whether
+lab results hold in practice~\cite{juarez2014,cherubin2022}. We reuse
+these deep-learning attacks but change the label from which website to
+which task an agent performs, and the traffic from Tor to an agent
+talking to a model API.
+
+\paragraph{Defenses and their cost.}
+A defense hides traffic shape by adding dummy packets (padding) or
+delaying packets (shaping), and the question that matters is how much
+bandwidth or latency it costs for the protection it gives.
+Constant-rate defenses such as BuFLO~\cite{buflo} and
+Tamaraw~\cite{tamaraw} send traffic on a fixed schedule and give strong
+protection, but more than double the bandwidth and add large delays.
+Lighter defenses try to lower that cost. WTF-PAD~\cite{wtfpad} adds
+padding to fill unlikely gaps in time with no added delay, yet Deep
+Fingerprinting later recovered over 90\% accuracy against it.
+Walkie-Talkie~\cite{walkietalkie} reshapes traffic into half-duplex
+bursts so that different pages look alike, and FRONT~\cite{front} pads
+the start of a trace, where the most useful features sit.
+RegulaTor~\cite{regulator} regularizes the download burst pattern and
+cuts attack accuracy at a modest latency cost. A systematization by
+Mathews et al.~\cite{sokdef} retested these defenses under stronger
+attackers and found that even the better ones leave real leakage at
+48\% to 98\% bandwidth overhead. We take one defense from each family,
+apply it to agent traffic, and report where each lands on the accuracy
+against overhead curve.
+
+\paragraph{Beyond websites.}
+The same idea applies whenever an application's work changes its
+traffic shape. Keystroke timing over SSH leaks typed content, because
+each key travels in its own packet~\cite{ssh}. Variable-rate voice
+codecs leak spoken phrases through packet sizes~\cite{voip}. In
+streaming video, the segments defined by MPEG-DASH produce
+content-dependent bursts that a convolutional network can match to a
+specific title, even from coarse measurements~\cite{beautyburst}. Flow
+metadata identifies which mobile app is running~\cite{flowprint}. These
+results share one cause. When an application splits data into units
+whose size or timing depends on the content, those units stay visible
+after encryption. Streamed tokens and tool-call rounds in an agent
+session are such units, which is why we expect agent traffic to leak.
+
+\paragraph{Side channels in LLM systems.}
+The closest work targets large language models, and it has moved from
+reading content to reading behavior. Weiss et al.~\cite{weiss} found
+the token-length side channel. Because assistants stream one token at a
+time, packet sizes reveal token lengths, which a language model can
+turn back into text. They reconstructed 27\% of responses and inferred
+the topic of 53\% on ChatGPT and Copilot. Carlini and
+Nasr~\cite{carlini} showed that timing from speculative decoding
+separates topics such as medical advice and coding help with over 90\%
+precision, and Wei et al.~\cite{wei} used the same optimization to
+fingerprint queries. Whisper Leak~\cite{whisperleak} classified the
+topic of an encrypted conversation across 28 models from packet sizes
+and timing, then tested padding, batching, and packet injection and
+found that none closed the channel on its own.
+
+Two recent papers move from content to agents. AgentPrint~\cite{agentprint}
+shows that LLM agents, which plan and call tools, leave fingerprints in
+their traffic, and uses them to tell apart 50 custom GPTs and to infer
+user attributes such as occupation. Pouryousef et
+al.~\cite{pouryousef} benchmark traffic analysis across cloud LLM
+services and classify prompt categories, including code generation, and
+multi-agent tasks such as bug fixing, at up to 90.7\% accuracy. Both
+treat coding as a single broad category and test only light
+countermeasures. Neither looks inside one coding agent, and neither
+measures a padding or batching defense against its overhead. We address
+that gap. We ask whether the specific software-engineering task a
+coding agent runs, such as debugging, refactoring, writing tests, or
+adding authentication, is visible in encrypted traffic, and we measure
+how cheaply padding and batching can hide it. To our knowledge, no
+prior work fingerprints task type inside a commercial coding agent or
+reports the defense cost for agent sessions.
+
+%=====================================================================
+%=====================================================================
+\section{Discussion and Limitations}
+\label{sec:discussion}
+
+\paragraph{Lab versus real world.}
+Our setting favors the attacker~\cite{juarez2014}. We assume a closed
+world of four tasks, while real developers mix tasks, ask follow-up
+questions, and run tasks the attacker never trained on. We assume clean
+session boundaries, while a real capture interleaves the agent with
+browser, editor, and package-manager traffic, and long-lived
+connections may carry several tasks. Our repositories are small Python
+libraries, and our tasks are generated from templates, which makes
+sessions more uniform than real work. An open-world evaluation with an
+``other'' class is the most important next step.
+
+\paragraph{One agent, one model, one version.}
+We study one agent and one model at one version. Agent updates change
+system prompts, tool definitions, and planning behavior, any of which
+can shift the fingerprint, so an attacker would need to retrain after
+updates. Other agents, such as Cursor, route requests through their own
+servers and may leak differently; we leave them to future work.
+
+\paragraph{Scale.}
+Because data collection used a subscription's usage limits rather than
+paid credits, we collected \RunsPerPair{} runs per (repository, task)
+pair. Deep models usually want more data, so the CNN results are likely
+a lower bound on what a better-resourced attacker could achieve, and
+the confidence intervals are correspondingly wide.
+
+\paragraph{Simulated defenses.}
+We evaluated defenses by simulation on recorded traces, not by
+deploying them, and re-tuned their parameters for agent traffic. A
+deployed defense would interact with TCP congestion control and server
+behavior in ways the simulation does not capture.
+
+\paragraph{What could make the attack stronger.}
+We ignored traffic to package registries and git servers. A task that
+adds authentication may install a library, and that request is visible
+even when the model traffic is not. Combining flows, or using the
+context of a developer's whole day, would likely raise accuracy. Our
+prefix results also assume the attacker knows a session's total
+duration, which is not available in real time; an online version would
+classify after a fixed number of rounds instead.
+
+\paragraph{Implications for defenders.}
+The cheapest defense is one the vendor applies on both ends: batching
+the response stream into fixed-size, fixed-interval chunks and padding
+uploads to a small set of sizes. Agent users already wait minutes for a
+task, so they may tolerate more latency than web users do.
+
+%=====================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+We asked whether encrypted traffic reveals what an AI coding agent is
+doing. On repositories it had never seen, a classifier that sees only
+packet metadata named the task \BestAcc\% of the time, where random
+guessing gives 25\% and a size-only baseline gives \AccLogreg\%.
+\ifHypothesisSupported
+The leak is real\ifTimingDominates, and it lives mostly in how a session
+is arranged in time\fi. The strongest defense setting we tested held the attack to
+\LowestDefenseAcc\%, at \LowestDefenseBw\% extra bandwidth and
+\LowestDefenseLat\% extra latency.
+\else
+This falls short of our preregistered bar, so we cannot conclude that
+task type leaks in this setting.
+\fi
+
+%=====================================================================
+\section*{Acknowledgments}
+We thank the CMSC 614 course staff for feedback on the project
+proposal.
+
+%=====================================================================
+% References (verified against primary sources), in order of first use.
+%=====================================================================
+\begin{thebibliography}{99}
+
+\bibitem{panchenko2011}
+A.~Panchenko, L.~Niessen, A.~Zinnen, and T.~Engel.
+\newblock Website Fingerprinting in Onion Routing Based Anonymization
+  Networks.
+\newblock In \emph{ACM WPES}, 2011.
+
+\bibitem{cai2012}
+X.~Cai, X.~C. Zhang, B.~Joshi, and R.~Johnson.
+\newblock Touching from a Distance: Website Fingerprinting Attacks and
+  Defenses.
+\newblock In \emph{ACM CCS}, 2012.
+
+\bibitem{wang2014}
+T.~Wang, X.~Cai, R.~Nithyanand, R.~Johnson, and I.~Goldberg.
+\newblock Effective Attacks and Provable Defenses for Website
+  Fingerprinting.
+\newblock In \emph{USENIX Security}, 2014.
+
+\bibitem{kfp}
+J.~Hayes and G.~Danezis.
+\newblock k-fingerprinting: A Robust Scalable Website Fingerprinting
+  Technique.
+\newblock In \emph{USENIX Security}, 2016.
+
+\bibitem{cumul}
+A.~Panchenko, F.~Lanze, A.~Zinnen, M.~Henze, J.~Pennekamp, K.~Wehrle,
+  and T.~Engel.
+\newblock Website Fingerprinting at Internet Scale.
+\newblock In \emph{NDSS}, 2016.
+
+\bibitem{awf}
+V.~Rimmer, D.~Preuveneers, M.~Juarez, T.~Van Goethem, and W.~Joosen.
+\newblock Automated Website Fingerprinting through Deep Learning.
+\newblock In \emph{NDSS}, 2018.
+
+\bibitem{df}
+P.~Sirinam, M.~Imani, M.~Juarez, and M.~Wright.
+\newblock Deep Fingerprinting: Undermining Website Fingerprinting
+  Defenses with Deep Learning.
+\newblock In \emph{ACM CCS}, 2018.
+
+\bibitem{varcnn}
+S.~Bhat, D.~Lu, A.~Kwon, and S.~Devadas.
+\newblock Var-CNN: A Data-Efficient Website Fingerprinting Attack Based
+  on Deep Learning.
+\newblock In \emph{PoPETs}, 2019.
+
+\bibitem{tiktok}
+M.~S. Rahman, P.~Sirinam, N.~Mathews, K.~G. Gangadhara, and M.~Wright.
+\newblock Tik-Tok: The Utility of Packet Timing in Website
+  Fingerprinting Attacks.
+\newblock In \emph{PoPETs}, 2020.
+
+\bibitem{rf}
+M.~Shen, K.~Ji, Z.~Gao, Q.~Li, L.~Zhu, and K.~Xu.
+\newblock Subverting Website Fingerprinting Defenses with Robust
+  Traffic Representation.
+\newblock In \emph{USENIX Security}, 2023.
+
+\bibitem{juarez2014}
+M.~Juarez, S.~Afroz, G.~Acar, C.~Diaz, and R.~Greenstadt.
+\newblock A Critical Evaluation of Website Fingerprinting Attacks.
+\newblock In \emph{ACM CCS}, 2014.
+
+\bibitem{cherubin2022}
+G.~Cherubin, R.~Jansen, and C.~Troncoso.
+\newblock Online Website Fingerprinting: Evaluating Website
+  Fingerprinting Attacks on Tor in the Real World.
+\newblock In \emph{USENIX Security}, 2022.
+
+\bibitem{buflo}
+K.~P. Dyer, S.~E. Coull, T.~Ristenpart, and T.~Shrimpton.
+\newblock Peek-a-Boo, I Still See You: Why Efficient Traffic Analysis
+  Countermeasures Fail.
+\newblock In \emph{IEEE S\&P}, 2012.
+
+\bibitem{tamaraw}
+X.~Cai, R.~Nithyanand, T.~Wang, R.~Johnson, and I.~Goldberg.
+\newblock A Systematic Approach to Developing and Evaluating Website
+  Fingerprinting Defenses.
+\newblock In \emph{ACM CCS}, 2014.
+
+\bibitem{wtfpad}
+M.~Juarez, M.~Imani, M.~Perry, C.~Diaz, and M.~Wright.
+\newblock Toward an Efficient Website Fingerprinting Defense (WTF-PAD).
+\newblock In \emph{ESORICS}, 2016.
+
+\bibitem{walkietalkie}
+T.~Wang and I.~Goldberg.
+\newblock Walkie-Talkie: An Efficient Defense Against Passive Website
+  Fingerprinting Attacks.
+\newblock In \emph{USENIX Security}, 2017.
+
+\bibitem{front}
+J.~Gong and T.~Wang.
+\newblock Zero-delay Lightweight Defenses against Website
+  Fingerprinting (FRONT).
+\newblock In \emph{USENIX Security}, 2020.
+
+\bibitem{regulator}
+J.~K. Holland and N.~Hopper.
+\newblock RegulaTor: A Straightforward Website Fingerprinting Defense.
+\newblock In \emph{PoPETs}, 2022.
+
+\bibitem{sokdef}
+N.~Mathews, J.~K. Holland, S.~E. Oh, M.~S. Rahman, N.~Hopper, and
+  M.~Wright.
+\newblock SoK: A Critical Evaluation of Efficient Website
+  Fingerprinting Defenses.
+\newblock In \emph{IEEE S\&P}, 2023.
+
+\bibitem{ssh}
+D.~X. Song, D.~Wagner, and X.~Tian.
+\newblock Timing Analysis of Keystrokes and Timing Attacks on SSH.
+\newblock In \emph{USENIX Security}, 2001.
+
+\bibitem{voip}
+C.~V. Wright, L.~Ballard, S.~E. Coull, F.~Monrose, and G.~M. Masson.
+\newblock Spot Me if You Can: Uncovering Spoken Phrases in Encrypted
+  VoIP Conversations.
+\newblock In \emph{IEEE S\&P}, 2008.
+
+\bibitem{beautyburst}
+R.~Schuster, V.~Shmatikov, and E.~Tromer.
+\newblock Beauty and the Burst: Remote Identification of Encrypted
+  Video Streams.
+\newblock In \emph{USENIX Security}, 2017.
+
+\bibitem{flowprint}
+T.~van Ede, R.~Bortolameotti, A.~Continella, J.~Ren, D.~J. Dubois,
+  M.~Lindorfer, D.~Choffnes, M.~van Steen, and A.~Peter.
+\newblock FlowPrint: Semi-Supervised Mobile-App Fingerprinting on
+  Encrypted Network Traffic.
+\newblock In \emph{NDSS}, 2020.
+
+\bibitem{weiss}
+R.~Weiss, D.~Ayzenshteyn, G.~Amit, and Y.~Mirsky.
+\newblock What Was Your Prompt? A Remote Keylogging Attack on AI
+  Assistants.
+\newblock In \emph{USENIX Security}, 2024.
+
+\bibitem{carlini}
+N.~Carlini and M.~Nasr.
+\newblock Remote Timing Attacks on Efficient Language Model Inference.
+\newblock \emph{arXiv:2410.17175}, 2024.
+
+\bibitem{wei}
+J.~Wei, A.~Abdulrazzag, T.~Zhang, A.~Muursepp, and G.~Saileshwar.
+\newblock When Speculation Spills Secrets: Side Channels via
+  Speculative Decoding in LLMs.
+\newblock \emph{arXiv:2411.01076}, 2024.
+
+\bibitem{whisperleak}
+G.~McDonald and J.~Bar~Or.
+\newblock Whisper Leak: A Side-Channel Attack on Large Language Models.
+\newblock \emph{arXiv:2511.03675}, 2025.
+
+\bibitem{agentprint}
+Y.~Zhang, X.~Deng, Z.~Gu, Y.~Chen, K.~Xu, Q.~Li, and J.~Wu.
+\newblock Exposing LLM User Privacy via Traffic Fingerprint Analysis
+  (AgentPrint).
+\newblock \emph{arXiv:2510.07176}, 2025.
+
+\bibitem{pouryousef}
+S.~Pouryousef et al.
+\newblock A Large-Scale Benchmark and Risk Assessment of Traffic
+  Analysis Attacks on Cloud LLM Services.
+\newblock \emph{arXiv:2609.31877}, 2026.
+
+\end{thebibliography}
+
+\end{document}

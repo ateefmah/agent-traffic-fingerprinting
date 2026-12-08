@@ -1,24 +1,27 @@
+# Experiment data: large and, for captures, never committed
+data/
+secrets/
+*.pcap
+*.pcapng
+
+# Generated from results by `atf report` / `make demo`
+paper/generated/
+paper/figures/
+results/synthetic/
+
 # LaTeX build output
-*.aux
-*.log
-*.out
-*.fls
-*.fdb_latexmk
-*.synctex.gz
-*.bbl
-*.blg
-paper.pdf
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+paper/paper.pdf
 
 # Python
 __pycache__/
 *.pyc
+*.egg-info/
 .venv/
-
-# Experiment data (large, possibly sensitive; never commit)
-captures/
-*.pcap
-*.pcapng
-features/
-models/
-secrets/
+.pytest_cache/
 .env

@@ -1,0 +1,29 @@
+# Override for `make demo`: a small, fast run of the whole analysis on
+# synthetic traces, so the pipeline can be tested on a laptop in ~20 minutes.
+# Never use these settings for the real experiment.
+paths:
+  results: results
+collection:
+  runs_per_pair: 6
+features:
+  seq_len: 1500
+  tam_slots: 600
+  tam_slot_s: 1.0
+evaluation:
+  bootstrap: 500
+models:
+  random_forest:
+    n_estimators: 150
+    max_features: [sqrt]
+    min_samples_leaf: [1, 3]
+  cnn: {lr: 0.001, batch_size: 32, max_epochs: 15, patience: 4}
+  tam: {lr: 0.001, batch_size: 32, max_epochs: 15, patience: 4}
+defenses:
+  front:
+    - {name: light,  n_client: 300,  n_server: 600,   w_min: 1.0, w_max: 20.0}
+    - {name: heavy,  n_client: 5000, n_server: 10000, w_min: 1.0, w_max: 60.0}
+  regulator:
+    - {name: light,  R: 60, D: 0.7, T: 4.0, U: 4.0, C: 0.5, R_min: 8}
+    - {name: heavy,  R: 30, D: 0.9, T: 4.0, U: 4.0, C: 2.0, R_min: 4}
+  tamaraw:
+    - {name: slow,   rho_out: 0.004, rho_in: 0.08, L: 100}

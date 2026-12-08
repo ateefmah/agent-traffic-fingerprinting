@@ -1,0 +1,103 @@
+# The 10 repositories, pinned to exact commits. All are small, pure-Python,
+# permissively licensed, and have a pytest suite.
+#
+#   module:    the file the refactoring, debugging and test-writing tasks target
+#   test_file: the existing tests for that module (debugging is verified
+#              against it; writing_tests removes it)
+#   auth_module: where the adding_auth task asks the agent to put login code
+#   install:   pip arguments to install the repo and its test dependencies
+#
+# Tests that already fail at the pinned commit (for example toolz's version
+# check, which needs git tags) are recorded by `atf prepare` as known
+# failures and ignored when judging whether an agent succeeded.
+
+repos:
+  - name: cachetools
+    url: https://github.com/tkem/cachetools
+    commit: e1d6511a04d61a819c61691965b5bbdc7511418c
+    license: MIT
+    module: src/cachetools/_decorator.py
+    test_file: tests/test_cached.py
+    auth_module: src/cachetools/auth.py
+    install: ["-e", "."]
+
+  - name: humanize
+    url: https://github.com/python-humanize/humanize
+    commit: 8faaddc54607624e0acf3bce59f85b400969db24
+    license: MIT
+    module: src/humanize/number.py
+    test_file: tests/test_number.py
+    auth_module: src/humanize/auth.py
+    install: ["-e", ".", "freezegun"]
+
+  - name: itsdangerous
+    url: https://github.com/pallets/itsdangerous
+    commit: 672971d66a2ef9f85151e53283113f33d642dabd
+    license: BSD-3-Clause
+    module: src/itsdangerous/url_safe.py
+    test_file: tests/test_itsdangerous/test_url_safe.py
+    auth_module: src/itsdangerous/auth.py
+    install: ["-e", ".", "freezegun"]
+
+  - name: parse
+    url: https://github.com/r1chardj0n3s/parse
+    commit: 490e86cd149d4893e21c5b8f5877adb4acf0797e
+    license: MIT
+    module: parse/__init__.py
+    test_file: tests/test_parse.py
+    auth_module: parse/auth.py
+    install: ["-e", ".", "pytest-cov", "typing_extensions"]
+
+  - name: semver
+    url: https://github.com/python-semver/python-semver
+    commit: 00cc578e3415e5be4b0057a1f9b28f50c028fd59
+    license: BSD-3-Clause
+    module: src/semver/version.py
+    test_file: tests/test_semver.py
+    auth_module: src/semver/auth.py
+    install: ["-e", ".", "pytest-cov"]
+
+  - name: toolz
+    url: https://github.com/pytoolz/toolz
+    commit: 451af60dec590a6010e2babdbf391ea8f815122f
+    license: BSD-3-Clause
+    module: toolz/dicttoolz.py
+    test_file: toolz/tests/test_dicttoolz.py
+    auth_module: toolz/auth.py
+    install: ["-e", "."]
+
+  - name: validators
+    url: https://github.com/python-validators/validators
+    commit: 22786cc6e7283a0fa452c179797e447f798db9f0
+    license: MIT
+    module: src/validators/card.py
+    test_file: tests/test_card.py
+    auth_module: src/validators/auth.py
+    install: ["-e", "."]
+
+  - name: environs
+    url: https://github.com/sloria/environs
+    commit: 9b5449ded11f462a6d85c31fb30296f53c213e74
+    license: MIT
+    module: src/environs/__init__.py
+    test_file: tests/test_environs.py
+    auth_module: src/environs/auth.py
+    install: ["-e", ".[django]"]
+
+  - name: tenacity
+    url: https://github.com/jd/tenacity
+    commit: 72a0d432ffbd14ef7f5d8d41798a3c296db53cfd
+    license: Apache-2.0
+    module: tenacity/_utils.py
+    test_file: tests/test_utils.py
+    auth_module: tenacity/auth.py
+    install: ["-e", ".", "tornado", "typeguard"]
+
+  - name: tomli
+    url: https://github.com/hukkin/tomli
+    commit: 43a86ade8b795c6ef9b4ec53372a607cd1ed426f
+    license: MIT
+    module: src/tomli/_parser.py
+    test_file: tests/test_misc.py
+    auth_module: src/tomli/auth.py
+    install: ["-e", "."]

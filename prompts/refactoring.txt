@@ -1,0 +1,1 @@
+The module `{module}` works but is hard to read. Refactor it for readability: give variables clear names, split long functions where it helps, and add short comments where they are useful. Do not change its behavior or its public API. Run the existing tests to confirm they still pass.

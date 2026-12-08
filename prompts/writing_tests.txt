@@ -1,0 +1,1 @@
+The module `{module}` has no tests. Write a pytest test file for it at `{test_file}` that covers its public functions and their edge cases, then run it and make sure all the tests pass.

@@ -1,0 +1,114 @@
+# Experiment configuration. This file plus config/repos.yaml and prompts/
+# define the protocol. Freeze them (`atf freeze`) before collecting data.
+
+seed: 614
+
+# Where data lives. Everything under data/ is git-ignored.
+paths:
+  data: data
+  repos: data/repos          # pinned clones
+  tasks: data/tasks          # four starting copies per repo
+  work: data/work            # per-run scratch copies
+  captures: data/captures    # one folder per run
+  traces: data/traces        # extracted packet sequences
+  results: results           # analysis outputs (small JSON/CSV)
+  paper_generated: paper/generated
+  paper_figures: paper/figures
+  secrets: secrets           # git-ignored; holds the subscription token
+
+tasks: [debugging, refactoring, writing_tests, adding_auth]
+
+agents:
+  claude_code:
+    enabled: true
+    image: atf-agent:claude-code
+    # Subscription auth. Create the token with `claude setup-token` and save
+    # it to secrets/claude_oauth_token. ANTHROPIC_API_KEY must stay unset.
+    token_file: secrets/claude_oauth_token
+    token_env: CLAUDE_CODE_OAUTH_TOKEN
+    model: claude-sonnet-5-5
+    # {prompt_file} is the path inside the container. Verify flags with
+    # `claude --help` during the pilot; the driver records the version.
+    command: >-
+      claude -p "$(cat {prompt_file})" --model {model}
+      --output-format stream-json --verbose --dangerously-skip-permissions
+    version_command: claude --version
+    env:
+      DISABLE_AUTOUPDATER: "1"
+    # TLS server names (SNI) whose flows count as model traffic.
+    server_names: [api.anthropic.com]
+
+  cursor:
+    enabled: false     # needs a paid Cursor plan; kept for completeness
+    image: atf-agent:cursor
+    token_file: secrets/cursor_api_key
+    token_env: CURSOR_API_KEY
+    model: claude-opus-5-5
+    command: >-
+      cursor-agent -p "$(cat {prompt_file})" --model {model}
+      --output-format stream-json --force
+    version_command: cursor-agent --version
+    env: {}
+    server_names: []   # fill in from the pilot's SNI report
+
+collection:
+  runs_per_pair: 10        # target; 4 tasks x 10 repos x 10 = 400 sessions
+  min_runs_per_pair: 6     # floor if usage limits are too tight
+  run_timeout_s: 1800
+  concurrency: 1
+  max_retries: 2           # for real failures (not usage limits)
+  usage_limit_default_sleep_s: 1800
+  error_window: 30
+  error_pause_threshold: 0.10
+  max_wallclock_days: 28
+  snaplen: 0               # full packets while capturing...
+  truncate_bytes: 128      # ...then cut stored pcaps to headers after extraction
+  pilot_repos: 2
+
+features:
+  seq_len: 5000            # CNN input length (packets)
+  burst_gap_s: 0.05        # packets closer than this join one burst
+  round_gap_candidates_s: [0.5, 1.0, 2.0]   # chosen per fold on validation data
+  tam_slot_s: 0.25         # traffic aggregation matrix slot width
+  tam_slots: 2400          # 10 minutes
+
+evaluation:
+  folds: 5                 # repository-grouped; 2 test repos per fold
+  bootstrap: 1000
+  prefix_fractions: [0.10, 0.25, 0.50]
+  random_split_folds: 5
+
+models:
+  logreg:
+    C: [0.01, 0.1, 1.0, 10.0]
+  random_forest:
+    n_estimators: 300
+    max_features: [sqrt, 0.3]
+    min_samples_leaf: [1, 3]
+  cnn:
+    lr: 0.001
+    batch_size: 32
+    max_epochs: 60
+    patience: 8
+  tam:
+    lr: 0.001
+    batch_size: 32
+    max_epochs: 60
+    patience: 8
+
+defenses:
+  # Cell size for all three defenses. Agent downloads are streamed tokens of
+  # ~100-300 bytes, so web-sized cells (512+) would cost ~70% before any
+  # dummy traffic. Rates below are in cells per second.
+  cell_bytes: 256
+  front:
+    - {name: light,  n_client: 300,  n_server: 600,   w_min: 1.0, w_max: 20.0}
+    - {name: medium, n_client: 1500, n_server: 3000,  w_min: 1.0, w_max: 30.0}
+    - {name: heavy,  n_client: 5000, n_server: 10000, w_min: 1.0, w_max: 60.0}
+  regulator:
+    - {name: light,  R: 60, D: 0.7, T: 4.0, U: 4.0, C: 0.5, R_min: 8}
+    - {name: medium, R: 40, D: 0.8, T: 4.0, U: 4.0, C: 1.0, R_min: 6}
+    - {name: heavy,  R: 30, D: 0.9, T: 4.0, U: 4.0, C: 2.0, R_min: 4}
+  tamaraw:
+    - {name: fast,   rho_out: 0.002, rho_in: 0.04, L: 100}
+    - {name: slow,   rho_out: 0.004, rho_in: 0.08, L: 100}

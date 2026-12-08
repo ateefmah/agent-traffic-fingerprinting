@@ -1,0 +1,6 @@
+data/
+secrets/
+results/
+paper/
+.git/
+**/__pycache__/

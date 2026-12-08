@@ -1,28 +1,80 @@
 # Inferring AI Coding-Agent Tasks from Encrypted Traffic
 
-CMSC 614 research project (University of Maryland) by Harshil Agarwal and Ateef Mahmud.
+CMSC 614 research project (University of Maryland), Harshil Agarwal and Ateef Mahmud.
 
-We ask whether a passive network observer can tell which software-engineering task an AI coding agent is running (debugging, refactoring, writing tests, or adding authentication) from encrypted TLS metadata alone, and what it costs to hide that leak with padding and traffic shaping.
+Can a passive network observer tell which software-engineering task an AI coding agent is doing (debugging, refactoring, writing tests, or adding authentication) from encrypted TLS metadata alone? And what does it cost to hide?
 
-> **Status: draft with mock data.** Every number in the paper's results, tables, and figures is a synthetic placeholder. The experiment has not been run yet. The red banner in the PDF stays on until `\mockdatafalse` is set in `paper.tex`.
+This repository is the whole study: it builds the tasks, runs the agent and captures its traffic, trains the attacks, simulates the defenses, and generates every number, table, and figure in the paper from the results.
 
-## Contents
+> **Status:** the pipeline is complete and tested, but no real traffic has been captured yet. `make demo` runs everything on **synthetic** traces to check the code; the paper it produces carries a red "SYNTHETIC TEST DATA" banner. Real results come from following [docs/RUNBOOK.md](docs/RUNBOOK.md).
+
+## How it works
+
+```
+config/ + prompts/      the frozen protocol: 10 pinned repos, 4 tasks, settings
+  │  atf prepare        clone repos, plant bugs, obfuscate modules, remove test files; verify each copy
+  ▼
+data/tasks/             40 verified starting copies (10 repos x 4 tasks)
+  │  atf collect        per run: fresh container + network, tcpdump on its bridge,
+  │                     Claude Code headless, checker judges success; waits out usage limits
+  ▼
+data/captures/          one pcap + agent log + diff + verdict per run
+  │  atf extract        keep flows whose TLS SNI is api.anthropic.com -> (time, signed size)
+  ▼
+data/traces/real/       packet sequences
+  │  atf analyze        LR baseline, random forest, DF-style CNN, TAM-CNN; repo-grouped CV,
+  │                     falsification test, prefix and random-split experiments
+  │  atf defend         FRONT, RegulaTor, Tamaraw simulated; attackers retrained on defended traffic
+  ▼
+results/real/           predictions + analysis.json + defenses.json
+  │  atf report         macros, tables, figures
+  ▼
+paper/paper.pdf         `atf paper`
+```
+
+## Quick start
+
+```bash
+make install     # Python 3.10+; installs numpy, scikit-learn, torch, dpkt, matplotlib
+make test        # unit tests
+make demo        # whole pipeline on synthetic traces -> paper/paper.pdf (with banner)
+```
+
+`make demo` needs a TeX distribution with `latexmk` for the last step.
+
+## Running the real experiment
+
+Needs a Linux machine with root, Docker, and `tcpdump`, plus a Claude subscription. It uses the subscription's usage allowance rather than paid API credits, and pauses automatically whenever a usage limit is hit. Full steps, expected timeline, and troubleshooting: **[docs/RUNBOOK.md](docs/RUNBOOK.md)**. To have Claude Code run it unattended, use **[docs/autonomous_experiment_prompt.md](docs/autonomous_experiment_prompt.md)**.
+
+```bash
+make prepare && make freeze && git add config/FROZEN.json && git commit -m "Freeze protocol"
+make image && make pilot          # check the pilot report before going on
+make plan && make collect         # long-running; `make status` to check
+make all                          # extract, analyze, defend, report, paper
+```
+
+## Layout
 
 | Path | What it is |
 | --- | --- |
-| `paper.tex` | The paper, using the official USENIX template |
-| `usenix-2020-09.sty` | USENIX style file (must sit next to `paper.tex`) |
-| `make_figures.py` | Generates the figures in `figures/` (currently from hard-coded mock numbers) |
-| `figures/` | Confusion matrix, early-detection curve, defense tradeoff plot |
-| `autonomous_experiment_prompt.md` | Instructions for a Claude Code session to run the full experiment unattended on a Claude subscription |
+| `config/experiment.yaml` | All settings: agents, collection, features, models, defenses |
+| `config/repos.yaml` | The 10 repositories, pinned commits, target modules |
+| `prompts/` | The four task prompts (frozen) |
+| `atf/prepare/` | Bug planting (`mutate.py`), obfuscation (`messify.py`), copy builder, success checker |
+| `atf/harness/` | Container + capture runner, run plan, resumable driver |
+| `atf/traces/` | pcap parsing, TLS SNI, trace storage |
+| `atf/features/`, `atf/models/`, `atf/eval/` | Features, classifiers, cross-validation, analysis |
+| `atf/defenses/` | FRONT, RegulaTor and Tamaraw simulators |
+| `atf/synthetic/` | Synthetic session generator (pipeline testing only) |
+| `atf/report/` | Generates `paper/generated/*` and `paper/figures/*` |
+| `paper/` | `paper.tex` (USENIX template); reads only generated files for results |
+| `docker/` | Agent images |
+| `tests/` | Unit tests |
 
-## Build the paper
+## Integrity rules built into the code
 
-```bash
-python3 make_figures.py      # needs numpy and matplotlib
-latexmk -pdf paper.tex
-```
-
-## Run the experiment
-
-See `autonomous_experiment_prompt.md`. In short: a Linux machine with root, Docker, and `tcpdump`; Claude Code logged in with a Claude subscription; and `ANTHROPIC_API_KEY` left unset so runs draw on the subscription instead of paid API credits. Captures and extracted features are git-ignored and should not be committed.
+- Protocol files are hashed by `atf freeze`; `atf plan` refuses to run if they changed.
+- Test repositories are never used for training, tuning, or early stopping (`tests/test_analysis.py` checks the folds).
+- The paper reads numbers only from generated files, and synthetic data turns on a banner automatically.
+- The harness refuses to start if `ANTHROPIC_API_KEY` is set, so runs never bill API credits.
+- Stored captures are cut to packet headers after extraction.
