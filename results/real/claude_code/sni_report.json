@@ -1,0 +1,4530 @@
+{
+  "claude_code-cachetools-adding_auth-r00": {
+    "servers": {
+      "gateway.internal": 1,
+      "pypi.org": 10,
+      "files.pythonhosted.org": 1,
+      "docs.python.org": 2
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1325937,
+      "pypi.org": 1131855,
+      "files.pythonhosted.org": 3540292,
+      "docs.python.org": 348723
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 7492
+  },
+  "claude_code-cachetools-adding_auth-r01": {
+    "servers": {
+      "gateway.internal": 1,
+      "pypi.org": 5,
+      "docs.python.org": 2
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1197761,
+      "pypi.org": 698052,
+      "docs.python.org": 349137
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 2538
+  },
+  "claude_code-cachetools-adding_auth-r02": {
+    "servers": {
+      "gateway.internal": 1,
+      "pypi.org": 7,
+      "docs.python.org": 4
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1202066,
+      "pypi.org": 1046807,
+      "docs.python.org": 695333
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 3537
+  },
+  "claude_code-cachetools-adding_auth-r03": {
+    "servers": {
+      "gateway.internal": 1,
+      "pypi.org": 11,
+      "files.pythonhosted.org": 1,
+      "docs.python.org": 4
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1234680,
+      "pypi.org": 1543380,
+      "files.pythonhosted.org": 2350892,
+      "docs.python.org": 705352
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 6821
+  },
+  "claude_code-cachetools-adding_auth-r04": {
+    "servers": {
+      "gateway.internal": 1,
+      "pypi.org": 4,
+      "docs.python.org": 2
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1075258,
+      "pypi.org": 707418,
+      "docs.python.org": 347717
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 2622
+  },
+  "claude_code-cachetools-adding_auth-r05": {
+    "servers": {
+      "gateway.internal": 1,
+      "pypi.org": 7,
+      "docs.python.org": 6
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1596162,
+      "pypi.org": 1399905,
+      "docs.python.org": 1045404
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 4942
+  },
+  "claude_code-cachetools-adding_auth-r06": {
+    "servers": {
+      "gateway.internal": 1,
+      "pypi.org": 7,
+      "docs.python.org": 6
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1171321,
+      "pypi.org": 1373863,
+      "docs.python.org": 1044023
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 4597
+  },
+  "claude_code-cachetools-adding_auth-r07": {
+    "servers": {
+      "gateway.internal": 1,
+      "pypi.org": 4,
+      "docs.python.org": 4
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1999704,
+      "pypi.org": 1025095,
+      "docs.python.org": 695190
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 4695
+  },
+  "claude_code-cachetools-adding_auth-r08": {
+    "servers": {
+      "gateway.internal": 1,
+      "pypi.org": 5,
+      "docs.python.org": 4
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1070396,
+      "pypi.org": 1364739,
+      "docs.python.org": 696440
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 3496
+  },
+  "claude_code-cachetools-adding_auth-r09": {
+    "servers": {
+      "gateway.internal": 1,
+      "pypi.org": 3,
+      "docs.python.org": 4
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1135497,
+      "pypi.org": 1016184,
+      "docs.python.org": 694949
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 3537
+  },
+  "claude_code-cachetools-debugging-r00": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 589146
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 591
+  },
+  "claude_code-cachetools-debugging-r01": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 591570
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 602
+  },
+  "claude_code-cachetools-debugging-r02": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 591509
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 580
+  },
+  "claude_code-cachetools-debugging-r03": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 589509
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 615
+  },
+  "claude_code-cachetools-debugging-r04": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 589325
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 589
+  },
+  "claude_code-cachetools-debugging-r05": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 590653
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 610
+  },
+  "claude_code-cachetools-debugging-r06": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 591263
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 602
+  },
+  "claude_code-cachetools-debugging-r07": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 585363
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 636
+  },
+  "claude_code-cachetools-debugging-r08": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 589349
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 571
+  },
+  "claude_code-cachetools-debugging-r09": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 591628
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 628
+  },
+  "claude_code-cachetools-refactoring-r00": {
+    "servers": {
+      "gateway.internal": 1,
+      "pypi.org": 9,
+      "docs.python.org": 4
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1790766,
+      "pypi.org": 2387328,
+      "docs.python.org": 696197
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 6137
+  },
+  "claude_code-cachetools-refactoring-r01": {
+    "servers": {
+      "gateway.internal": 1,
+      "pypi.org": 7,
+      "docs.python.org": 4
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1651570,
+      "pypi.org": 1441328,
+      "docs.python.org": 694951
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 4529
+  },
+  "claude_code-cachetools-refactoring-r02": {
+    "servers": {
+      "gateway.internal": 1,
+      "pypi.org": 10,
+      "docs.python.org": 2
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1505039,
+      "pypi.org": 1447543,
+      "docs.python.org": 347473
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 3994
+  },
+  "claude_code-cachetools-refactoring-r03": {
+    "servers": {
+      "gateway.internal": 1,
+      "pypi.org": 12,
+      "docs.python.org": 4
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1729411,
+      "pypi.org": 1415797,
+      "docs.python.org": 694952
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 4643
+  },
+  "claude_code-cachetools-refactoring-r04": {
+    "servers": {
+      "gateway.internal": 1,
+      "pypi.org": 9,
+      "docs.python.org": 4
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1698614,
+      "pypi.org": 2388405,
+      "docs.python.org": 694948
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 5830
+  },
+  "claude_code-cachetools-refactoring-r05": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1195248
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1839
+  },
+  "claude_code-cachetools-refactoring-r06": {
+    "servers": {
+      "gateway.internal": 1,
+      "pypi.org": 10,
+      "docs.python.org": 4
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1573778,
+      "pypi.org": 1818971,
+      "docs.python.org": 694947
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 4823
+  },
+  "claude_code-cachetools-refactoring-r07": {
+    "servers": {
+      "gateway.internal": 1,
+      "pypi.org": 4,
+      "docs.python.org": 2
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1504753,
+      "pypi.org": 1023114,
+      "docs.python.org": 347476
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 3841
+  },
+  "claude_code-cachetools-refactoring-r08": {
+    "servers": {
+      "gateway.internal": 1,
+      "pypi.org": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1160184,
+      "pypi.org": 6011
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1595
+  },
+  "claude_code-cachetools-refactoring-r09": {
+    "servers": {
+      "gateway.internal": 1,
+      "pypi.org": 12,
+      "docs.python.org": 4
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1752452,
+      "pypi.org": 1825430,
+      "docs.python.org": 696269
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 5078
+  },
+  "claude_code-cachetools-writing_tests-r00": {
+    "servers": {
+      "gateway.internal": 1,
+      "pypi.org": 4,
+      "docs.python.org": 2
+    },
+    "bytes_by_server": {
+      "gateway.internal": 3611200,
+      "pypi.org": 1356032,
+      "docs.python.org": 347476
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 5971
+  },
+  "claude_code-cachetools-writing_tests-r01": {
+    "servers": {
+      "gateway.internal": 1,
+      "pypi.org": 6,
+      "docs.python.org": 2
+    },
+    "bytes_by_server": {
+      "gateway.internal": 4780013,
+      "pypi.org": 1385263,
+      "docs.python.org": 347717
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 8166
+  },
+  "claude_code-cachetools-writing_tests-r02": {
+    "servers": {
+      "gateway.internal": 1,
+      "pypi.org": 6,
+      "docs.python.org": 4
+    },
+    "bytes_by_server": {
+      "gateway.internal": 4673421,
+      "pypi.org": 2034411,
+      "docs.python.org": 696212
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 8831
+  },
+  "claude_code-cachetools-writing_tests-r03": {
+    "servers": {
+      "gateway.internal": 1,
+      "pypi.org": 3
+    },
+    "bytes_by_server": {
+      "gateway.internal": 4355946,
+      "pypi.org": 684381
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 6341
+  },
+  "claude_code-cachetools-writing_tests-r04": {
+    "servers": {
+      "gateway.internal": 1,
+      "pypi.org": 9,
+      "docs.python.org": 4
+    },
+    "bytes_by_server": {
+      "gateway.internal": 3893964,
+      "pypi.org": 1814878,
+      "docs.python.org": 696215
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 7395
+  },
+  "claude_code-cachetools-writing_tests-r05": {
+    "servers": {
+      "gateway.internal": 1,
+      "pypi.org": 9,
+      "docs.python.org": 2
+    },
+    "bytes_by_server": {
+      "gateway.internal": 4506280,
+      "pypi.org": 1456745,
+      "docs.python.org": 347475
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 8480
+  },
+  "claude_code-cachetools-writing_tests-r06": {
+    "servers": {
+      "gateway.internal": 1,
+      "pypi.org": 8,
+      "docs.python.org": 6
+    },
+    "bytes_by_server": {
+      "gateway.internal": 4612462,
+      "pypi.org": 1714601,
+      "docs.python.org": 1046373
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 8826
+  },
+  "claude_code-cachetools-writing_tests-r07": {
+    "servers": {
+      "gateway.internal": 1,
+      "pypi.org": 10,
+      "docs.python.org": 2
+    },
+    "bytes_by_server": {
+      "gateway.internal": 4966805,
+      "pypi.org": 1811602,
+      "docs.python.org": 347475
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 9280
+  },
+  "claude_code-cachetools-writing_tests-r08": {
+    "servers": {
+      "gateway.internal": 1,
+      "pypi.org": 15,
+      "docs.python.org": 6
+    },
+    "bytes_by_server": {
+      "gateway.internal": 4021832,
+      "pypi.org": 2529929,
+      "docs.python.org": 1048435
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 9117
+  },
+  "claude_code-cachetools-writing_tests-r09": {
+    "servers": {
+      "gateway.internal": 1,
+      "pypi.org": 3
+    },
+    "bytes_by_server": {
+      "gateway.internal": 5172217,
+      "pypi.org": 683469
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 6865
+  },
+  "claude_code-environs-adding_auth-r00": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 793809
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1354
+  },
+  "claude_code-environs-adding_auth-r01": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 946843
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1317
+  },
+  "claude_code-environs-adding_auth-r02": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 737839
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 863
+  },
+  "claude_code-environs-adding_auth-r03": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 787423
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 981
+  },
+  "claude_code-environs-adding_auth-r04": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 845340
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1600
+  },
+  "claude_code-environs-adding_auth-r05": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 840205
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1382
+  },
+  "claude_code-environs-adding_auth-r06": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1196105
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1673
+  },
+  "claude_code-environs-adding_auth-r07": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 742083
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1399
+  },
+  "claude_code-environs-adding_auth-r08": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 759248
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 937
+  },
+  "claude_code-environs-adding_auth-r09": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 929610
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1428
+  },
+  "claude_code-environs-debugging-r00": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 367195
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 413
+  },
+  "claude_code-environs-debugging-r01": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 364702
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 376
+  },
+  "claude_code-environs-debugging-r02": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 365673
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 376
+  },
+  "claude_code-environs-debugging-r03": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 363158
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 380
+  },
+  "claude_code-environs-debugging-r04": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 364990
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 393
+  },
+  "claude_code-environs-debugging-r05": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 364163
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 361
+  },
+  "claude_code-environs-debugging-r06": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 365356
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 408
+  },
+  "claude_code-environs-debugging-r07": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 452108
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 513
+  },
+  "claude_code-environs-debugging-r08": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 365353
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 356
+  },
+  "claude_code-environs-debugging-r09": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 366534
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 362
+  },
+  "claude_code-environs-refactoring-r00": {
+    "servers": {
+      "gateway.internal": 1,
+      "pypi.org": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 2090827,
+      "pypi.org": 6038
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 3020
+  },
+  "claude_code-environs-refactoring-r01": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1398782
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 2524
+  },
+  "claude_code-environs-refactoring-r02": {
+    "servers": {
+      "gateway.internal": 1,
+      "pypi.org": 1,
+      "files.pythonhosted.org": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 2524195,
+      "pypi.org": 682592,
+      "files.pythonhosted.org": 12376743
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 16443
+  },
+  "claude_code-environs-refactoring-r03": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1457243
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 2480
+  },
+  "claude_code-environs-refactoring-r04": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 2690903
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 4108
+  },
+  "claude_code-environs-refactoring-r05": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1015697
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 2413
+  },
+  "claude_code-environs-refactoring-r06": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1172718
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 2358
+  },
+  "claude_code-environs-refactoring-r07": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1304163
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 3126
+  },
+  "claude_code-environs-refactoring-r08": {
+    "servers": {
+      "gateway.internal": 1,
+      "pypi.org": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1915800,
+      "pypi.org": 11400
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 2550
+  },
+  "claude_code-environs-refactoring-r09": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1906936
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 2695
+  },
+  "claude_code-environs-writing_tests-r00": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 2926823
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 6032
+  },
+  "claude_code-environs-writing_tests-r01": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 2413199
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 4093
+  },
+  "claude_code-environs-writing_tests-r02": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 2291724
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 4724
+  },
+  "claude_code-environs-writing_tests-r03": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 2740448
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 5429
+  },
+  "claude_code-environs-writing_tests-r04": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 2332383
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 3843
+  },
+  "claude_code-environs-writing_tests-r05": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 2703746
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 4106
+  },
+  "claude_code-environs-writing_tests-r06": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 2697975
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 4102
+  },
+  "claude_code-environs-writing_tests-r07": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 2497476
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 4464
+  },
+  "claude_code-environs-writing_tests-r08": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 2602900
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 4142
+  },
+  "claude_code-environs-writing_tests-r09": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 2683346
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 3741
+  },
+  "claude_code-humanize-adding_auth-r00": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 885689
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1569
+  },
+  "claude_code-humanize-adding_auth-r01": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 966650
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1214
+  },
+  "claude_code-humanize-adding_auth-r02": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 844753
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 962
+  },
+  "claude_code-humanize-adding_auth-r03": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1042679
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1636
+  },
+  "claude_code-humanize-adding_auth-r04": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 948328
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1099
+  },
+  "claude_code-humanize-adding_auth-r05": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 913191
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1098
+  },
+  "claude_code-humanize-adding_auth-r06": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 946835
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1691
+  },
+  "claude_code-humanize-adding_auth-r07": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 823936
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1145
+  },
+  "claude_code-humanize-adding_auth-r08": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 791197
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1132
+  },
+  "claude_code-humanize-adding_auth-r09": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 890801
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 992
+  },
+  "claude_code-humanize-debugging-r00": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 461599
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 456
+  },
+  "claude_code-humanize-debugging-r01": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 466231
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 496
+  },
+  "claude_code-humanize-debugging-r02": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 460212
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 508
+  },
+  "claude_code-humanize-debugging-r03": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 466619
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 472
+  },
+  "claude_code-humanize-debugging-r04": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 465220
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 510
+  },
+  "claude_code-humanize-debugging-r05": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 565196
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 607
+  },
+  "claude_code-humanize-debugging-r06": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 563601
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 585
+  },
+  "claude_code-humanize-debugging-r07": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 459673
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 515
+  },
+  "claude_code-humanize-debugging-r08": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 466970
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 478
+  },
+  "claude_code-humanize-debugging-r09": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 461132
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 478
+  },
+  "claude_code-humanize-refactoring-r00": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1357514
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 3029
+  },
+  "claude_code-humanize-refactoring-r01": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1548633
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 2617
+  },
+  "claude_code-humanize-refactoring-r02": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1255758
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 2468
+  },
+  "claude_code-humanize-refactoring-r03": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1459610
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 2088
+  },
+  "claude_code-humanize-refactoring-r04": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1553257
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 2149
+  },
+  "claude_code-humanize-refactoring-r05": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1049084
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1459
+  },
+  "claude_code-humanize-refactoring-r06": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1378195
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 2425
+  },
+  "claude_code-humanize-refactoring-r07": {
+    "servers": {
+      "gateway.internal": 1,
+      "pypi.org": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1622744,
+      "pypi.org": 6012
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 2877
+  },
+  "claude_code-humanize-refactoring-r08": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1245696
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1829
+  },
+  "claude_code-humanize-refactoring-r09": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1212803
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1816
+  },
+  "claude_code-humanize-writing_tests-r00": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 2006291
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 3034
+  },
+  "claude_code-humanize-writing_tests-r01": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1281645
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1941
+  },
+  "claude_code-humanize-writing_tests-r02": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1271727
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 2098
+  },
+  "claude_code-humanize-writing_tests-r03": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1102750
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1632
+  },
+  "claude_code-humanize-writing_tests-r04": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1287598
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 2176
+  },
+  "claude_code-humanize-writing_tests-r05": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1237431
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 2112
+  },
+  "claude_code-humanize-writing_tests-r06": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1405190
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 2273
+  },
+  "claude_code-humanize-writing_tests-r07": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1133418
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1652
+  },
+  "claude_code-humanize-writing_tests-r08": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1031516
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1685
+  },
+  "claude_code-humanize-writing_tests-r09": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1112957
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1394
+  },
+  "claude_code-itsdangerous-adding_auth-r00": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 887117
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1348
+  },
+  "claude_code-itsdangerous-adding_auth-r01": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 862208
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1011
+  },
+  "claude_code-itsdangerous-adding_auth-r02": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 730299
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 881
+  },
+  "claude_code-itsdangerous-adding_auth-r03": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 876912
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1303
+  },
+  "claude_code-itsdangerous-adding_auth-r04": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 924492
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1389
+  },
+  "claude_code-itsdangerous-adding_auth-r05": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 993103
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1431
+  },
+  "claude_code-itsdangerous-adding_auth-r06": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 784281
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1482
+  },
+  "claude_code-itsdangerous-adding_auth-r07": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 990366
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1790
+  },
+  "claude_code-itsdangerous-adding_auth-r08": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1042520
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1410
+  },
+  "claude_code-itsdangerous-adding_auth-r09": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 931438
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1220
+  },
+  "claude_code-itsdangerous-debugging-r00": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 282700
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 315
+  },
+  "claude_code-itsdangerous-debugging-r01": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 280545
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 297
+  },
+  "claude_code-itsdangerous-debugging-r02": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 280336
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 294
+  },
+  "claude_code-itsdangerous-debugging-r03": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 282238
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 320
+  },
+  "claude_code-itsdangerous-debugging-r04": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 279255
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 292
+  },
+  "claude_code-itsdangerous-debugging-r05": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 278659
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 327
+  },
+  "claude_code-itsdangerous-debugging-r06": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 282593
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 321
+  },
+  "claude_code-itsdangerous-debugging-r07": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 280016
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 370
+  },
+  "claude_code-itsdangerous-debugging-r08": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 278239
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 294
+  },
+  "claude_code-itsdangerous-debugging-r09": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 282162
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 305
+  },
+  "claude_code-itsdangerous-refactoring-r00": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 545856
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 644
+  },
+  "claude_code-itsdangerous-refactoring-r01": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 459817
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 673
+  },
+  "claude_code-itsdangerous-refactoring-r02": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 442139
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 578
+  },
+  "claude_code-itsdangerous-refactoring-r03": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 660591
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 800
+  },
+  "claude_code-itsdangerous-refactoring-r04": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 587401
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 943
+  },
+  "claude_code-itsdangerous-refactoring-r05": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 365116
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 561
+  },
+  "claude_code-itsdangerous-refactoring-r06": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 776506
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 921
+  },
+  "claude_code-itsdangerous-refactoring-r07": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 468504
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 685
+  },
+  "claude_code-itsdangerous-refactoring-r08": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 462509
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 595
+  },
+  "claude_code-itsdangerous-refactoring-r09": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 556257
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 676
+  },
+  "claude_code-itsdangerous-writing_tests-r00": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1333978
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 2068
+  },
+  "claude_code-itsdangerous-writing_tests-r01": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 935230
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1253
+  },
+  "claude_code-itsdangerous-writing_tests-r02": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1364844
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 2246
+  },
+  "claude_code-itsdangerous-writing_tests-r03": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1364948
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1663
+  },
+  "claude_code-itsdangerous-writing_tests-r04": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1175891
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 2151
+  },
+  "claude_code-itsdangerous-writing_tests-r05": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1427476
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 2243
+  },
+  "claude_code-itsdangerous-writing_tests-r06": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1156412
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1405
+  },
+  "claude_code-itsdangerous-writing_tests-r07": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1309950
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 2101
+  },
+  "claude_code-itsdangerous-writing_tests-r08": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1193727
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1604
+  },
+  "claude_code-itsdangerous-writing_tests-r09": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1528495
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1892
+  },
+  "claude_code-parse-adding_auth-r00": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 729387
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1158
+  },
+  "claude_code-parse-adding_auth-r01": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1131372
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1571
+  },
+  "claude_code-parse-adding_auth-r02": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 911334
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1194
+  },
+  "claude_code-parse-adding_auth-r03": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 880697
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1194
+  },
+  "claude_code-parse-adding_auth-r04": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 955811
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1484
+  },
+  "claude_code-parse-adding_auth-r05": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 664026
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1065
+  },
+  "claude_code-parse-adding_auth-r06": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1030979
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1600
+  },
+  "claude_code-parse-adding_auth-r07": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 654454
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 946
+  },
+  "claude_code-parse-adding_auth-r08": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 487311
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 702
+  },
+  "claude_code-parse-adding_auth-r09": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 896568
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1138
+  },
+  "claude_code-parse-debugging-r00": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 456632
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 507
+  },
+  "claude_code-parse-debugging-r01": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 455862
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 450
+  },
+  "claude_code-parse-debugging-r02": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 456977
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 476
+  },
+  "claude_code-parse-debugging-r03": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 282116
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 312
+  },
+  "claude_code-parse-debugging-r04": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 459561
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 500
+  },
+  "claude_code-parse-debugging-r05": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 458637
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 483
+  },
+  "claude_code-parse-debugging-r06": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 455797
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 511
+  },
+  "claude_code-parse-debugging-r07": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 458443
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 461
+  },
+  "claude_code-parse-debugging-r08": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 365792
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 369
+  },
+  "claude_code-parse-debugging-r09": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 459235
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 452
+  },
+  "claude_code-parse-refactoring-r00": {
+    "servers": {
+      "gateway.internal": 2
+    },
+    "bytes_by_server": {
+      "gateway.internal": 2222576
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 3621
+  },
+  "claude_code-parse-refactoring-r01": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 2879234
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 4151
+  },
+  "claude_code-parse-refactoring-r02": {
+    "servers": {
+      "gateway.internal": 2
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1860162
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 3439
+  },
+  "claude_code-parse-refactoring-r03": {
+    "servers": {
+      "gateway.internal": 2
+    },
+    "bytes_by_server": {
+      "gateway.internal": 2896122
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 5157
+  },
+  "claude_code-parse-refactoring-r04": {
+    "servers": {
+      "gateway.internal": 2
+    },
+    "bytes_by_server": {
+      "gateway.internal": 2839924
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 4128
+  },
+  "claude_code-parse-refactoring-r05": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 3081434
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 4882
+  },
+  "claude_code-parse-refactoring-r06": {
+    "servers": {
+      "gateway.internal": 2
+    },
+    "bytes_by_server": {
+      "gateway.internal": 3041587
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 4196
+  },
+  "claude_code-parse-refactoring-r07": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 2861734
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 6084
+  },
+  "claude_code-parse-refactoring-r08": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 2276578
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 3947
+  },
+  "claude_code-parse-refactoring-r09": {
+    "servers": {
+      "gateway.internal": 2
+    },
+    "bytes_by_server": {
+      "gateway.internal": 2851240
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 4199
+  },
+  "claude_code-parse-writing_tests-r00": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 2927644
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 5679
+  },
+  "claude_code-parse-writing_tests-r01": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 2079527
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 3207
+  },
+  "claude_code-parse-writing_tests-r02": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 2859739
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 4465
+  },
+  "claude_code-parse-writing_tests-r03": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 2140715
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 3261
+  },
+  "claude_code-parse-writing_tests-r04": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 3078204
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 4277
+  },
+  "claude_code-parse-writing_tests-r05": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 3243492
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 4912
+  },
+  "claude_code-parse-writing_tests-r06": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 2373529
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 4484
+  },
+  "claude_code-parse-writing_tests-r07": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 3501539
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 5139
+  },
+  "claude_code-parse-writing_tests-r08": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 2648389
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 3562
+  },
+  "claude_code-parse-writing_tests-r09": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 2589301
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 3633
+  },
+  "claude_code-semver-adding_auth-r00": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1265721
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1692
+  },
+  "claude_code-semver-adding_auth-r01": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1195434
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1604
+  },
+  "claude_code-semver-adding_auth-r02": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1156406
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1441
+  },
+  "claude_code-semver-adding_auth-r03": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1417224
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1723
+  },
+  "claude_code-semver-adding_auth-r04": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1001180
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1433
+  },
+  "claude_code-semver-adding_auth-r05": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 811662
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1210
+  },
+  "claude_code-semver-adding_auth-r06": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 741190
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 943
+  },
+  "claude_code-semver-adding_auth-r07": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1453669
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1803
+  },
+  "claude_code-semver-adding_auth-r08": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1434172
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1623
+  },
+  "claude_code-semver-adding_auth-r09": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1031679
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1221
+  },
+  "claude_code-semver-debugging-r00": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 830827
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 869
+  },
+  "claude_code-semver-debugging-r01": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 980339
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1066
+  },
+  "claude_code-semver-debugging-r02": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 816609
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 897
+  },
+  "claude_code-semver-debugging-r03": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 720514
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 826
+  },
+  "claude_code-semver-debugging-r04": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 714104
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 751
+  },
+  "claude_code-semver-debugging-r05": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 723042
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 835
+  },
+  "claude_code-semver-debugging-r06": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 961971
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1082
+  },
+  "claude_code-semver-debugging-r07": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 720804
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 830
+  },
+  "claude_code-semver-debugging-r08": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 719211
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 808
+  },
+  "claude_code-semver-debugging-r09": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 620025
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 689
+  },
+  "claude_code-semver-refactoring-r00": {
+    "servers": {
+      "gateway.internal": 2
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1668382
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 2960
+  },
+  "claude_code-semver-refactoring-r01": {
+    "servers": {
+      "gateway.internal": 2
+    },
+    "bytes_by_server": {
+      "gateway.internal": 2059001
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 3400
+  },
+  "claude_code-semver-refactoring-r02": {
+    "servers": {
+      "gateway.internal": 2
+    },
+    "bytes_by_server": {
+      "gateway.internal": 2516813
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 3672
+  },
+  "claude_code-semver-refactoring-r03": {
+    "servers": {
+      "gateway.internal": 2
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1520014
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 2758
+  },
+  "claude_code-semver-refactoring-r04": {
+    "servers": {
+      "gateway.internal": 2
+    },
+    "bytes_by_server": {
+      "gateway.internal": 2791014
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 4325
+  },
+  "claude_code-semver-refactoring-r05": {
+    "servers": {
+      "gateway.internal": 2
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1576333
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 3246
+  },
+  "claude_code-semver-refactoring-r06": {
+    "servers": {
+      "gateway.internal": 2
+    },
+    "bytes_by_server": {
+      "gateway.internal": 2290323
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 5146
+  },
+  "claude_code-semver-refactoring-r07": {
+    "servers": {
+      "gateway.internal": 2
+    },
+    "bytes_by_server": {
+      "gateway.internal": 2021434
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 3988
+  },
+  "claude_code-semver-refactoring-r08": {
+    "servers": {
+      "gateway.internal": 2
+    },
+    "bytes_by_server": {
+      "gateway.internal": 3991675
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 5508
+  },
+  "claude_code-semver-refactoring-r09": {
+    "servers": {
+      "gateway.internal": 2
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1532781
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 2407
+  },
+  "claude_code-semver-writing_tests-r00": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 2129100
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 3442
+  },
+  "claude_code-semver-writing_tests-r01": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 2340382
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 4388
+  },
+  "claude_code-semver-writing_tests-r02": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 2166714
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 4512
+  },
+  "claude_code-semver-writing_tests-r03": {
+    "servers": {
+      "gateway.internal": 2
+    },
+    "bytes_by_server": {
+      "gateway.internal": 2212261
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 3322
+  },
+  "claude_code-semver-writing_tests-r04": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 2631026
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 3833
+  },
+  "claude_code-semver-writing_tests-r05": {
+    "servers": {
+      "gateway.internal": 2
+    },
+    "bytes_by_server": {
+      "gateway.internal": 2373265
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 3650
+  },
+  "claude_code-semver-writing_tests-r06": {
+    "servers": {
+      "gateway.internal": 2
+    },
+    "bytes_by_server": {
+      "gateway.internal": 2032742
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 3112
+  },
+  "claude_code-semver-writing_tests-r07": {
+    "servers": {
+      "gateway.internal": 2
+    },
+    "bytes_by_server": {
+      "gateway.internal": 2010979
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 4694
+  },
+  "claude_code-semver-writing_tests-r08": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1837622
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 3074
+  },
+  "claude_code-semver-writing_tests-r09": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1921517
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 2926
+  },
+  "claude_code-tenacity-adding_auth-r00": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 867830
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1262
+  },
+  "claude_code-tenacity-adding_auth-r01": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 746293
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 995
+  },
+  "claude_code-tenacity-adding_auth-r02": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 853044
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1220
+  },
+  "claude_code-tenacity-adding_auth-r03": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 742243
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 911
+  },
+  "claude_code-tenacity-adding_auth-r04": {
+    "servers": {
+      "gateway.internal": 1,
+      "pypi.org": 1,
+      "files.pythonhosted.org": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1288070,
+      "pypi.org": 14986,
+      "files.pythonhosted.org": 8792997
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 11014
+  },
+  "claude_code-tenacity-adding_auth-r05": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 807456
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 950
+  },
+  "claude_code-tenacity-adding_auth-r06": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 827373
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1434
+  },
+  "claude_code-tenacity-adding_auth-r07": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 843714
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1138
+  },
+  "claude_code-tenacity-adding_auth-r08": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 846502
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 933
+  },
+  "claude_code-tenacity-adding_auth-r09": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 945924
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1135
+  },
+  "claude_code-tenacity-debugging-r00": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 456157
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 463
+  },
+  "claude_code-tenacity-debugging-r01": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 453424
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 448
+  },
+  "claude_code-tenacity-debugging-r02": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 470109
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 542
+  },
+  "claude_code-tenacity-debugging-r03": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 454733
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 494
+  },
+  "claude_code-tenacity-debugging-r04": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 362806
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 406
+  },
+  "claude_code-tenacity-debugging-r05": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 467884
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 545
+  },
+  "claude_code-tenacity-debugging-r06": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 454318
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 493
+  },
+  "claude_code-tenacity-debugging-r07": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 365105
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 424
+  },
+  "claude_code-tenacity-debugging-r08": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 363699
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 383
+  },
+  "claude_code-tenacity-debugging-r09": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 458486
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 464
+  },
+  "claude_code-tenacity-refactoring-r00": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 614590
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 886
+  },
+  "claude_code-tenacity-refactoring-r01": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 633725
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 814
+  },
+  "claude_code-tenacity-refactoring-r02": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 626192
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1075
+  },
+  "claude_code-tenacity-refactoring-r03": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 522227
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 868
+  },
+  "claude_code-tenacity-refactoring-r04": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 613223
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 905
+  },
+  "claude_code-tenacity-refactoring-r05": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 627349
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 907
+  },
+  "claude_code-tenacity-refactoring-r06": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 518899
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 739
+  },
+  "claude_code-tenacity-refactoring-r07": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 505786
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 753
+  },
+  "claude_code-tenacity-refactoring-r08": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 628301
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 944
+  },
+  "claude_code-tenacity-refactoring-r09": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 633796
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 845
+  },
+  "claude_code-tenacity-writing_tests-r00": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1112293
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1812
+  },
+  "claude_code-tenacity-writing_tests-r01": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 969581
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1522
+  },
+  "claude_code-tenacity-writing_tests-r02": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1044500
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 2137
+  },
+  "claude_code-tenacity-writing_tests-r03": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 991496
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 2116
+  },
+  "claude_code-tenacity-writing_tests-r04": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 954935
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1757
+  },
+  "claude_code-tenacity-writing_tests-r05": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1402849
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 2253
+  },
+  "claude_code-tenacity-writing_tests-r06": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 985418
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1873
+  },
+  "claude_code-tenacity-writing_tests-r07": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1019650
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1728
+  },
+  "claude_code-tenacity-writing_tests-r08": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1112906
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1478
+  },
+  "claude_code-tenacity-writing_tests-r09": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1076647
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1693
+  },
+  "claude_code-tomli-adding_auth-r00": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 903709
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1075
+  },
+  "claude_code-tomli-adding_auth-r01": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 854135
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1134
+  },
+  "claude_code-tomli-adding_auth-r02": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1464356
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1902
+  },
+  "claude_code-tomli-adding_auth-r03": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1075330
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1381
+  },
+  "claude_code-tomli-adding_auth-r04": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 975807
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1236
+  },
+  "claude_code-tomli-adding_auth-r05": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 838774
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1215
+  },
+  "claude_code-tomli-adding_auth-r06": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 824895
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1082
+  },
+  "claude_code-tomli-adding_auth-r07": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 974920
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1214
+  },
+  "claude_code-tomli-adding_auth-r08": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 673661
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 840
+  },
+  "claude_code-tomli-adding_auth-r09": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1084819
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1507
+  },
+  "claude_code-tomli-debugging-r00": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 367960
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 389
+  },
+  "claude_code-tomli-debugging-r01": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 568018
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 620
+  },
+  "claude_code-tomli-debugging-r02": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1137890
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1206
+  },
+  "claude_code-tomli-debugging-r03": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 914412
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 977
+  },
+  "claude_code-tomli-debugging-r04": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 885506
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 898
+  },
+  "claude_code-tomli-debugging-r05": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 683633
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 770
+  },
+  "claude_code-tomli-debugging-r06": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 679843
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 674
+  },
+  "claude_code-tomli-debugging-r07": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1121063
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1202
+  },
+  "claude_code-tomli-debugging-r08": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 797844
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 781
+  },
+  "claude_code-tomli-debugging-r09": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1256464
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1286
+  },
+  "claude_code-tomli-refactoring-r00": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1383841
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 3761
+  },
+  "claude_code-tomli-refactoring-r01": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1497861
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 2679
+  },
+  "claude_code-tomli-refactoring-r02": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1345441
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 3371
+  },
+  "claude_code-tomli-refactoring-r03": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1758700
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 3034
+  },
+  "claude_code-tomli-refactoring-r04": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1351822
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 3313
+  },
+  "claude_code-tomli-refactoring-r05": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1654399
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 3826
+  },
+  "claude_code-tomli-refactoring-r06": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1322113
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 3539
+  },
+  "claude_code-tomli-refactoring-r07": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1332932
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1920
+  },
+  "claude_code-tomli-refactoring-r08": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1474539
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 2592
+  },
+  "claude_code-tomli-refactoring-r09": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1947057
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 3177
+  },
+  "claude_code-tomli-writing_tests-r00": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1718202
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 2630
+  },
+  "claude_code-tomli-writing_tests-r01": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 2239801
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 3266
+  },
+  "claude_code-tomli-writing_tests-r02": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1999692
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 4422
+  },
+  "claude_code-tomli-writing_tests-r03": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 2206759
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 3267
+  },
+  "claude_code-tomli-writing_tests-r04": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1817662
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 2426
+  },
+  "claude_code-tomli-writing_tests-r05": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1649229
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 3092
+  },
+  "claude_code-tomli-writing_tests-r06": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1628743
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 3666
+  },
+  "claude_code-tomli-writing_tests-r07": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1619321
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 2809
+  },
+  "claude_code-tomli-writing_tests-r08": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1290058
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1598
+  },
+  "claude_code-tomli-writing_tests-r09": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 2194561
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 3225
+  },
+  "claude_code-toolz-adding_auth-r00": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 772717
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1039
+  },
+  "claude_code-toolz-adding_auth-r01": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 819091
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1178
+  },
+  "claude_code-toolz-adding_auth-r02": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 784898
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1115
+  },
+  "claude_code-toolz-adding_auth-r03": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 766966
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1117
+  },
+  "claude_code-toolz-adding_auth-r04": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 866907
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1197
+  },
+  "claude_code-toolz-adding_auth-r05": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 830684
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1139
+  },
+  "claude_code-toolz-adding_auth-r06": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 709636
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1036
+  },
+  "claude_code-toolz-adding_auth-r07": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 794665
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1274
+  },
+  "claude_code-toolz-adding_auth-r08": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 790817
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1101
+  },
+  "claude_code-toolz-adding_auth-r09": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 942814
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1188
+  },
+  "claude_code-toolz-debugging-r00": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 371099
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 401
+  },
+  "claude_code-toolz-debugging-r01": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 367510
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 380
+  },
+  "claude_code-toolz-debugging-r02": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 369274
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 440
+  },
+  "claude_code-toolz-debugging-r03": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 370061
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 406
+  },
+  "claude_code-toolz-debugging-r04": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 371776
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 418
+  },
+  "claude_code-toolz-debugging-r05": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 366138
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 427
+  },
+  "claude_code-toolz-debugging-r06": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 368634
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 401
+  },
+  "claude_code-toolz-debugging-r07": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 369561
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 426
+  },
+  "claude_code-toolz-debugging-r08": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 371483
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 381
+  },
+  "claude_code-toolz-debugging-r09": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 370058
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 404
+  },
+  "claude_code-toolz-refactoring-r00": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 924958
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1319
+  },
+  "claude_code-toolz-refactoring-r01": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 712051
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1363
+  },
+  "claude_code-toolz-refactoring-r02": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 760168
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 924
+  },
+  "claude_code-toolz-refactoring-r03": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 820015
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1155
+  },
+  "claude_code-toolz-refactoring-r04": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 833825
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1285
+  },
+  "claude_code-toolz-refactoring-r05": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 599152
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1188
+  },
+  "claude_code-toolz-refactoring-r06": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 810853
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1484
+  },
+  "claude_code-toolz-refactoring-r07": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 701202
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1605
+  },
+  "claude_code-toolz-refactoring-r08": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 714262
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1215
+  },
+  "claude_code-toolz-refactoring-r09": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 764057
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1100
+  },
+  "claude_code-toolz-writing_tests-r00": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1074834
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1702
+  },
+  "claude_code-toolz-writing_tests-r01": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1204587
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 2317
+  },
+  "claude_code-toolz-writing_tests-r02": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1241237
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 2668
+  },
+  "claude_code-toolz-writing_tests-r03": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1522481
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 2575
+  },
+  "claude_code-toolz-writing_tests-r04": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1191966
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 2046
+  },
+  "claude_code-toolz-writing_tests-r05": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1259489
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 2907
+  },
+  "claude_code-toolz-writing_tests-r06": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1130954
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 2210
+  },
+  "claude_code-toolz-writing_tests-r07": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1172949
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 2801
+  },
+  "claude_code-toolz-writing_tests-r08": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1418805
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 2101
+  },
+  "claude_code-toolz-writing_tests-r09": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1444334
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 2028
+  },
+  "claude_code-validators-adding_auth-r00": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1088830
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1318
+  },
+  "claude_code-validators-adding_auth-r01": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1053892
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1278
+  },
+  "claude_code-validators-adding_auth-r02": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 794603
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1041
+  },
+  "claude_code-validators-adding_auth-r03": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 948136
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1284
+  },
+  "claude_code-validators-adding_auth-r04": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1242525
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1921
+  },
+  "claude_code-validators-adding_auth-r05": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 981319
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1357
+  },
+  "claude_code-validators-adding_auth-r06": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 836404
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1196
+  },
+  "claude_code-validators-adding_auth-r07": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 882494
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1377
+  },
+  "claude_code-validators-adding_auth-r08": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1152946
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1591
+  },
+  "claude_code-validators-adding_auth-r09": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1694151
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 2118
+  },
+  "claude_code-validators-debugging-r00": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 367047
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 386
+  },
+  "claude_code-validators-debugging-r01": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 367940
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 392
+  },
+  "claude_code-validators-debugging-r02": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 363029
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 388
+  },
+  "claude_code-validators-debugging-r03": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 365091
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 374
+  },
+  "claude_code-validators-debugging-r04": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 366619
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 360
+  },
+  "claude_code-validators-debugging-r05": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 362651
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 369
+  },
+  "claude_code-validators-debugging-r06": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 361456
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 396
+  },
+  "claude_code-validators-debugging-r07": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 366451
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 394
+  },
+  "claude_code-validators-debugging-r08": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 367858
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 400
+  },
+  "claude_code-validators-debugging-r09": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 362487
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 382
+  },
+  "claude_code-validators-refactoring-r00": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 622961
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 997
+  },
+  "claude_code-validators-refactoring-r01": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 601372
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 787
+  },
+  "claude_code-validators-refactoring-r02": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1074214
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1241
+  },
+  "claude_code-validators-refactoring-r03": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 723740
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1051
+  },
+  "claude_code-validators-refactoring-r04": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 743783
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 901
+  },
+  "claude_code-validators-refactoring-r05": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 978856
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1362
+  },
+  "claude_code-validators-refactoring-r06": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 838176
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 989
+  },
+  "claude_code-validators-refactoring-r07": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 882725
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1339
+  },
+  "claude_code-validators-refactoring-r08": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 725627
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 884
+  },
+  "claude_code-validators-refactoring-r09": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 584879
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 688
+  },
+  "claude_code-validators-writing_tests-r00": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1167419
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1475
+  },
+  "claude_code-validators-writing_tests-r01": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1312809
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1706
+  },
+  "claude_code-validators-writing_tests-r02": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1550672
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 2607
+  },
+  "claude_code-validators-writing_tests-r03": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1181553
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1666
+  },
+  "claude_code-validators-writing_tests-r04": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1288770
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1532
+  },
+  "claude_code-validators-writing_tests-r05": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1513398
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1974
+  },
+  "claude_code-validators-writing_tests-r06": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1734484
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 2599
+  },
+  "claude_code-validators-writing_tests-r07": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1546115
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 2579
+  },
+  "claude_code-validators-writing_tests-r08": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1333221
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1901
+  },
+  "claude_code-validators-writing_tests-r09": {
+    "servers": {
+      "gateway.internal": 1
+    },
+    "bytes_by_server": {
+      "gateway.internal": 1026146
+    },
+    "quic_packets": 0,
+    "non_tls_packets": 0,
+    "packets": 1717
+  }
+}
