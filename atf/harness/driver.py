@@ -9,6 +9,8 @@
   * Safety stop: if more than error_pause_threshold of the last error_window
     attempts failed for real, the driver writes data/PAUSED with the reason and
     exits, so someone can look before more usage is spent.
+  * Concurrency: collection.concurrency sessions run at once (default 1).
+  * Clean stop: `touch data/STOP` finishes the sessions in flight, then exits.
   * data/status.txt always holds a one-screen summary.
 """
 from __future__ import annotations
@@ -17,6 +19,7 @@ import csv
 import json
 import time
 from collections import Counter
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -40,6 +43,7 @@ class Paths:
         self.captures = cfg.path("captures") if not pilot else d / "pilot_captures"
         self.status = d / ("pilot_status.txt" if pilot else "status.txt")
         self.paused = d / "PAUSED"
+        self.stop = d / "STOP"
         self.state = d / ("pilot_state.json" if pilot else "collection_state.json")
 
 
@@ -120,48 +124,85 @@ def collect(cfg: Config, pilot: bool = False, log=print, sleep=time.sleep) -> in
     paths.state.write_text(json.dumps(state, indent=2))
     deadline = datetime.fromisoformat(state["started_at"]) + timedelta(days=float(c["max_wallclock_days"]))
 
-    while True:
-        attempts = read_attempts(paths.runs)
-        done = final_status(attempts, max_retries)
-        todo = [r for r in plan if r["run_id"] not in done]
-        write_status(paths, plan, attempts, max_retries)
-        if not todo:
-            log("Plan complete.")
-            return 0
-        if datetime.now(timezone.utc) > deadline:
-            write_status(paths, plan, attempts, max_retries,
-                         note="STOPPED: wall-clock limit reached; analyze complete rounds only")
-            log("Wall-clock limit reached.")
-            return 0
-        run = todo[0]
+    # Up to `concurrency` sessions run at once, each in its own container and
+    # network. Only this thread touches runs.csv. Creating data/STOP lets the
+    # sessions in flight finish and then exits cleanly.
+    workers = max(1, int(c.get("concurrency", 1)))
+    pool = ThreadPoolExecutor(max_workers=workers)
+    running: dict = {}   # future -> (run, attempt number)
+    hold = None          # (exit code, note) once no new runs may start
+
+    def submit(run, attempts):
         n_prev = sum(a["run_id"] == run["run_id"] for a in attempts)
         log(f"[{run['order']}] {run['run_id']} (attempt {n_prev + 1})")
-        try:
-            rec = run_session(cfg, run, paths.captures, log=log)
-        except HarnessError as e:
-            rec = {**run, "status": "harness_error", "error": str(e)[:500]}
-        rec["attempt"] = n_prev + 1
-        append_attempt(paths.runs, rec)
-        log(f"    -> {rec['status']} success={rec.get('success')} "
-            f"{rec.get('duration_s', '?')}s tools={rec.get('n_tool_calls', '?')}")
+        running[pool.submit(run_session, cfg, run, paths.captures, log)] = (run, n_prev + 1)
 
-        if rec["status"] == "usage_limited":
-            wait = int(rec.get("retry_after_s") or c["usage_limit_default_sleep_s"])
-            until = datetime.now(timezone.utc) + timedelta(seconds=wait)
-            write_status(paths, plan, read_attempts(paths.runs), max_retries,
-                         note=f"WAITING for usage limit reset until {until.isoformat(timespec='minutes')}")
-            log(f"    usage limit; sleeping {wait // 60} min")
-            sleep(wait)
-            continue
+    try:
+        while True:
+            attempts = read_attempts(paths.runs)
+            done = final_status(attempts, max_retries)
+            busy = {r["run_id"] for r, _ in running.values()}
+            todo = [r for r in plan if r["run_id"] not in done and r["run_id"] not in busy]
+            write_status(paths, plan, attempts, max_retries,
+                         note=f"in flight: {len(running)}" + (f"; {hold[1]}" if hold else ""))
+            if hold is None:
+                if paths.stop.exists():
+                    hold = (0, f"STOPPED by {paths.stop}")
+                elif datetime.now(timezone.utc) > deadline:
+                    hold = (0, "STOPPED: wall-clock limit reached; analyze complete rounds only")
+            if hold is None:
+                for run in todo[:workers - len(running)]:
+                    submit(run, attempts)
+            if not running:
+                if hold is not None:
+                    write_status(paths, plan, read_attempts(paths.runs), max_retries, note=hold[1])
+                    log(hold[1])
+                    return hold[0]
+                if not todo:
+                    log("Plan complete.")
+                    return 0
+            finished, _ = wait(list(running), return_when=FIRST_COMPLETED)
+            limited = []
+            for fut in finished:
+                run, attempt = running.pop(fut)
+                try:
+                    rec = fut.result()
+                except HarnessError as e:
+                    rec = {**run, "status": "harness_error", "error": str(e)[:500]}
+                rec["attempt"] = attempt
+                append_attempt(paths.runs, rec)
+                log(f"    {run['run_id']} -> {rec['status']} success={rec.get('success')} "
+                    f"{rec.get('duration_s', '?')}s tools={rec.get('n_tool_calls', '?')}")
+                if rec["status"] == "usage_limited":
+                    limited.append(rec)
 
-        recent = [a for a in read_attempts(paths.runs) if a["status"] != "usage_limited"]
-        recent = recent[-int(c["error_window"]):]
-        if not pilot and len(recent) >= int(c["error_window"]):
-            rate = sum(a["status"] in REAL_FAILURES for a in recent) / len(recent)
-            if rate > float(c["error_pause_threshold"]):
-                reason = (f"{rate:.0%} of the last {len(recent)} attempts failed "
-                          f"(threshold {float(c['error_pause_threshold']):.0%}); see {paths.runs}")
-                paths.paused.write_text(reason + "\n")
-                write_status(paths, plan, read_attempts(paths.runs), max_retries, note="PAUSED: " + reason)
-                log("PAUSED: " + reason)
-                return 3
+            if limited:
+                # let the other sessions finish, then wait out the limit once
+                for fut in list(running):
+                    run, attempt = running.pop(fut)
+                    try:
+                        rec = fut.result()
+                    except HarnessError as e:
+                        rec = {**run, "status": "harness_error", "error": str(e)[:500]}
+                    rec["attempt"] = attempt
+                    append_attempt(paths.runs, rec)
+                wait_s = max(int(r.get("retry_after_s") or c["usage_limit_default_sleep_s"]) for r in limited)
+                until = datetime.now(timezone.utc) + timedelta(seconds=wait_s)
+                write_status(paths, plan, read_attempts(paths.runs), max_retries,
+                             note=f"WAITING for usage limit reset until {until.isoformat(timespec='minutes')}")
+                log(f"    usage limit; sleeping {wait_s // 60} min")
+                sleep(wait_s)
+                continue
+
+            recent = [a for a in read_attempts(paths.runs) if a["status"] != "usage_limited"]
+            recent = recent[-int(c["error_window"]):]
+            if hold is None and not pilot and len(recent) >= int(c["error_window"]):
+                rate = sum(a["status"] in REAL_FAILURES for a in recent) / len(recent)
+                if rate > float(c["error_pause_threshold"]):
+                    reason = (f"{rate:.0%} of the last {len(recent)} attempts failed "
+                              f"(threshold {float(c['error_pause_threshold']):.0%}); see {paths.runs}")
+                    paths.paused.write_text(reason + "\n")
+                    log("PAUSED: " + reason)
+                    hold = (3, "PAUSED: " + reason)
+    finally:
+        pool.shutdown(wait=True)

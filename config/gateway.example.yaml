@@ -1,0 +1,45 @@
+# Template for collecting through an organizational LLM gateway instead of a
+# Claude subscription, on macOS with Docker running in a VM (Rancher Desktop).
+# This is how results/real/ was collected. Copy it to config/gateway.local.yaml
+# (git-ignored), fill in the gateway's hostname and model alias, and pass it to
+# every command:
+#
+#   make CONFIG=config/gateway.local.yaml <target>
+#
+# The gateway key is read from the host's ANTHROPIC_API_KEY and handed to each
+# agent container through the Docker CLI environment; the harness never writes
+# it to disk. If the gateway uses a private CA, save its public chain with
+# `scripts/fetch_gateway_ca.sh <gateway-host> data/gateway_ca.pem`.
+#
+# What changes for the measurement: Claude Code talks to the gateway, which
+# terminates TLS and calls the model, so the observed flow is client <-> gateway,
+# not client <-> api.anthropic.com.
+agents:
+  claude_code:
+    auth: api_key
+    key_env: ANTHROPIC_API_KEY
+    model: <gateway alias for Claude Opus 5.5>
+    model_label: claude-opus-5-5
+    effort: medium
+    env:
+      DISABLE_AUTOUPDATER: "1"
+      CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1"
+      CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS: "1"   # if the gateway rejects beta headers
+      ANTHROPIC_BASE_URL: https://<gateway-host>
+      # Claude Code's background model calls, kept on Anthropic models
+      ANTHROPIC_DEFAULT_OPUS_MODEL: <gateway alias for Claude Opus 5.5>
+      ANTHROPIC_DEFAULT_SONNET_MODEL: <gateway alias for Claude Sonnet 5.5>
+      ANTHROPIC_DEFAULT_HAIKU_MODEL: <gateway alias for Claude Haiku 5.5>
+      ANTHROPIC_SMALL_FAST_MODEL: <gateway alias for Claude Haiku 5.5>
+    extra_ca_file: data/gateway_ca.pem
+    server_names: [<gateway-host>]
+  # Image built with Claude Code 2.1.346:
+  #   python -m atf --config config/gateway.local.yaml build-image --version 2.1.346
+
+collection:
+  capture: sidecar
+  vm_uplink: eth0
+  # No subscription limits apply, so sessions run in parallel, each in its own
+  # container and network namespace with its own capture. The plan's shuffled
+  # order keeps concurrency independent of task.
+  concurrency: 4

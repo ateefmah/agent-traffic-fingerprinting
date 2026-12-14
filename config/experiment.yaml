@@ -22,19 +22,30 @@ agents:
   claude_code:
     enabled: true
     image: atf-agent:claude-code
-    # Subscription auth. Create the token with `claude setup-token` and save
-    # it to secrets/claude_oauth_token. ANTHROPIC_API_KEY must stay unset.
+    # How the agent authenticates:
+    #   subscription  token from `claude setup-token`, saved to token_file and
+    #                 passed as token_env. ANTHROPIC_API_KEY must stay unset.
+    #   api_key       key read from the host environment variable key_env and
+    #                 passed under the same name, for an approved organizational
+    #                 gateway (see docs/RUNBOOK.md, "Running through a gateway").
+    auth: subscription
     token_file: secrets/claude_oauth_token
     token_env: CLAUDE_CODE_OAUTH_TOKEN
-    model: claude-sonnet-5-5
+    key_env: ANTHROPIC_API_KEY
+    model: claude-opus-5-5
+    model_label: claude-opus-5-5   # name the paper prints, if `model` is a gateway alias
+    effort: medium
     # {prompt_file} is the path inside the container. Verify flags with
     # `claude --help` during the pilot; the driver records the version.
     command: >-
-      claude -p "$(cat {prompt_file})" --model {model}
+      claude -p "$(cat {prompt_file})" --model {model} --effort {effort}
       --output-format stream-json --verbose --dangerously-skip-permissions
     version_command: claude --version
     env:
       DISABLE_AUTOUPDATER: "1"
+      CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1"
+    pass_env: []          # host environment variables copied into the container
+    extra_ca_file: null   # PEM trusted via NODE_EXTRA_CA_CERTS (e.g. a gateway's private CA)
     # TLS server names (SNI) whose flows count as model traffic.
     server_names: [api.anthropic.com]
 
@@ -55,7 +66,15 @@ collection:
   runs_per_pair: 10        # target; 4 tasks x 10 repos x 10 = 400 sessions
   min_runs_per_pair: 6     # floor if usage limits are too tight
   run_timeout_s: 1800
-  concurrency: 1
+  concurrency: 1           # sessions in flight at once, each in its own container
+  # Where tcpdump runs:
+  #   host     on the host, on the run's Docker bridge (Linux; needs root)
+  #   sidecar  in a container sharing the agent's network namespace; works
+  #            when Docker runs in a VM (macOS). Offloads are turned off on
+  #            the agent's interface and on vm_uplink so packets keep wire size.
+  capture: host
+  capture_image: atf-capture
+  vm_uplink: eth0
   max_retries: 2           # for real failures (not usage limits)
   usage_limit_default_sleep_s: 1800
   error_window: 30

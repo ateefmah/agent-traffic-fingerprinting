@@ -58,8 +58,12 @@ def pytest(python: str, cwd: Path, target: str | None, timeout: int) -> tuple[in
 
 
 def git_changed(cwd: Path, path: str) -> bool:
-    code, out = run(["git", "status", "--porcelain", "--", path], cwd, 60)
-    return code == 0 and bool(out.strip())
+    # safe.directory: a bind-mounted copy can appear owned by another uid
+    # (macOS file sharing), and git would then refuse to read the repository.
+    code, out = run(["git", "-c", "safe.directory=*", "status", "--porcelain", "--", path], cwd, 60)
+    if code != 0:
+        raise RuntimeError(f"git status failed in {cwd}: {out[-500:]}")
+    return bool(out.strip())
 
 
 def check(task: str, workdir: Path, module: str, test_file: str, auth_module: str,

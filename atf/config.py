@@ -75,6 +75,11 @@ def load(config_path: str | Path | None = None, repos_path: str | Path | None = 
 def protocol_files() -> list[Path]:
     """Files whose contents define the preregistered protocol."""
     files = [ROOT / "config" / "experiment.yaml", ROOT / "config" / "repos.yaml"]
+    # collection overrides (e.g. a gateway config) are protocol too; demo.yaml
+    # and *.example.yaml templates are not
+    files += sorted(p for p in (ROOT / "config").glob("*.yaml")
+                    if p.name not in ("experiment.yaml", "repos.yaml", "demo.yaml")
+                    and not p.name.endswith(".example.yaml"))
     files += sorted((ROOT / "prompts").glob("*.txt"))
     return files
 

@@ -19,6 +19,9 @@ RUN useradd -m -u 1000 agent \
 
 COPY atf/prepare/check.py /opt/atf/check.py
 
+# The work tree is bind-mounted and may appear owned by another uid.
+RUN git config --system --add safe.directory '*'
+
 ENV PATH=/opt/venv/bin:$PATH \
     DISABLE_AUTOUPDATER=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1

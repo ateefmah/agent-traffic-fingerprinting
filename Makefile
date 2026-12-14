@@ -1,6 +1,9 @@
 # Common workflows. `make help` lists them.
+# CONFIG adds an override file to every command, e.g.
+#   make CONFIG=config/gateway.local.yaml pilot
 PY ?= python3
-ATF = $(PY) -m atf
+CONFIG ?=
+ATF = $(PY) -m atf $(if $(CONFIG),--config $(CONFIG))
 DEMO = $(ATF) --config config/demo.yaml
 
 .PHONY: help install test prepare freeze image pilot plan collect status extract analyze defend report paper all demo clean-demo

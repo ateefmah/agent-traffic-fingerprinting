@@ -97,7 +97,7 @@ def build(cfg: Config, dataset: str, agent: str, log=print) -> None:
     M.lines.append("\\SyntheticData" + ("true" if synthetic else "false"))
     M.add("DataSource", "synthetic" if synthetic else "measured")
     a_cfg = cfg["agents"][agent]
-    M.add("AgentModel", f"\\texttt{{{a_cfg['model']}}}")
+    M.add("AgentModel", f"\\texttt{{{a_cfg.get('model_label') or a_cfg['model']}}}")
     M.add("NumSessions", f"{A['n_sessions']:,}".replace(",", "{,}"))
     M.add("NumRepos", A["n_repos"])
     M.add("NumTasks", len(tasks))

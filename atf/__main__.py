@@ -46,11 +46,16 @@ def cmd_prepare(a):
 
 def cmd_build_image(a):
     cfg = _cfg(a)
+    builds = []
     for agent in _agents(cfg, a):
-        img = cfg["agents"][agent]["image"]
-        cmd = ["docker", "build", "-f", DOCKERFILES[agent], "-t", img]
+        cmd = ["docker", "build", "-f", DOCKERFILES[agent], "-t", cfg["agents"][agent]["image"]]
         if a.version and agent == "claude_code":
             cmd += ["--build-arg", f"CLAUDE_CODE_VERSION={a.version}"]
+        builds.append(cmd)
+    if cfg["collection"].get("capture", "host") == "sidecar":
+        builds.append(["docker", "build", "-f", "docker/capture.Dockerfile", "-t",
+                       cfg["collection"]["capture_image"]])
+    for cmd in builds:
         print(" ".join(cmd + ["."]))
         r = subprocess.run(cmd + ["."], cwd=cfg.root)
         if r.returncode:
