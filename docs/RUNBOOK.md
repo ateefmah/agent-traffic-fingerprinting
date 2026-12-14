@@ -83,3 +83,34 @@ make all            # extract -> analyze -> defend -> report -> paper
 - `results/real/` is small; commit it with the paper so every number is traceable.
 
 Then read `paper/paper.pdf` from start to finish. Numbers update automatically, but some prose interprets results (for example, the "What leaks" paragraph and the Discussion); check that every sentence is still true for the real data.
+
+## Alternative: macOS through an organizational gateway
+
+This is how the data in `results/real/` was actually collected: on a macOS laptop (Apple Silicon) with Docker in a Rancher Desktop VM, with Claude Code authenticating to an organizational LLM gateway (an approved organizational account) instead of a Claude subscription. Every difference is in one override file. `config/gateway.example.yaml` is the public template; the copy actually used, with the gateway's hostname and model aliases, is `config/gateway.local.yaml`, which is git-ignored but still hashed by `atf freeze` along with the rest of the protocol. Pass it to every command (`make CONFIG=config/gateway.local.yaml <target>`).
+
+What the override changes:
+
+- **Auth** (`auth: api_key`): the key comes from the host's `ANTHROPIC_API_KEY` and is handed to each container through the Docker CLI environment. It is never written to disk. `ANTHROPIC_BASE_URL` points Claude Code at the gateway, and the gateway's private CA chain (public certificates only) is mounted from `data/gateway_ca.pem`. Fetch it with `scripts/fetch_gateway_ca.sh <gateway-host> data/gateway_ca.pem`.
+- **Model**: the gateway's alias for Claude Opus 5.5 (served on AWS behind the gateway) at `--effort medium`. The paper prints `model_label` (`claude-opus-5-5`).
+- **Capture** (`capture: sidecar`): the host cannot see Docker's bridges inside the VM, so tcpdump runs in a container that shares the agent container's network namespace. It records the same packets the agent sends and receives. Offloads (TSO/GSO/GRO) are turned off on that interface and on the VM's uplink, so the capture has wire-sized packets (≤1448 B) and not kernel super-packets. No root is needed on the host.
+- **Server name**: the model flow is TLS to the gateway's hostname, not `api.anthropic.com`. The public copies of the run log and SNI report in `results/real/` show it as `gateway.internal`.
+- **Concurrency 4**: no subscription limits apply, so four sessions run at once, each with its own container, network namespace, and capture. The shuffled plan keeps concurrency independent of task.
+
+Steps:
+
+```bash
+uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -e ".[dev]"
+.venv/bin/python -m pytest -q
+.venv/bin/python -m atf prepare
+cp config/gateway.example.yaml config/gateway.local.yaml   # then fill in the gateway host and model aliases
+scripts/fetch_gateway_ca.sh <gateway-host> data/gateway_ca.pem
+.venv/bin/python -m atf --config config/gateway.local.yaml build-image --version 2.1.346
+.venv/bin/python -m atf --config config/gateway.local.yaml pilot
+.venv/bin/python -m atf freeze
+.venv/bin/python -m atf --config config/gateway.local.yaml plan
+tmux new -d -s atf '.venv/bin/python -u -m atf --config config/gateway.local.yaml collect 2>&1 | tee -a logs/collect.log'
+touch data/STOP     # finish the sessions in flight, then exit cleanly
+make PY=.venv/bin/python CONFIG=config/gateway.local.yaml all
+```
+
+The network path matters for the threat model. The laptop was on the organization's VPN, so the observed TLS flow runs from the agent to the gateway inside the corporate network. An on-path observer there (for example on the VPN, or the gateway operator) sees exactly what we captured. An observer on the open internet would see the VPN tunnel instead. See the paper's Methodology and Limitations.

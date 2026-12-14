@@ -6,7 +6,7 @@ Can a passive network observer tell which software-engineering task an AI coding
 
 This repository is the whole study: it builds the tasks, runs the agent and captures its traffic, trains the attacks, simulates the defenses, and generates every number, table, and figure in the paper from the results.
 
-> **Status:** the pipeline is complete and tested, but no real traffic has been captured yet. `make demo` runs everything on **synthetic** traces to check the code; the paper it produces carries a red "SYNTHETIC TEST DATA" banner. Real results come from following [docs/RUNBOOK.md](docs/RUNBOOK.md).
+> **Status:** real data collected. 400 Claude Code sessions (Claude Opus 5.5, medium effort; 10 repos × 4 tasks × 10 runs) were captured on 2026-12-13 through an organizational LLM gateway on macOS. See the last section of [docs/RUNBOOK.md](docs/RUNBOOK.md) and [DECISIONS.md](DECISIONS.md) for every deviation from the original plan. Results are in `results/real/claude_code/`, and the extracted traces they come from are in `data/traces/real/`. `make demo` still runs the pipeline on **synthetic** traces; the paper it produces carries a red "SYNTHETIC TEST DATA" banner.
 
 ## How it works
 
