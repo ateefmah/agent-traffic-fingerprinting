@@ -1,0 +1,9 @@
+{
+  "config/experiment.yaml": "33624d045332b2d2c7ce938e4eacb1d5b23fddcd0d65ac518345b14a4d7dc135",
+  "config/gateway.local.yaml": "762c717c6b3cbf3fab25e35f78194d5123e4e878166fd774ce212ad8077b466e",
+  "config/repos.yaml": "241f242a1a25e446a8ad9e30ac3a3d26933b453e2179c1a2fb78e705b34f6491",
+  "prompts/adding_auth.txt": "1e293a32cd59bdd4965d3b8b101d19b8a1d06f513a1f040bccb71ab5384b58ac",
+  "prompts/debugging.txt": "faed7be8be60c975fd2ca3e923bdcfcc66c8428d76937d4a3872f2bbd8fe42ae",
+  "prompts/refactoring.txt": "3360be47992909a8fd3dd61218ad6f4639714bf90a5b93953bc68f92157648bd",
+  "prompts/writing_tests.txt": "37bf3efceff79137bbc8f13c8654c3d2b99c43ac121e6fda262f7c905db20cbd"
+}

@@ -1,5 +1,9 @@
 # Experiment data: large and, for captures, never committed
-data/
+data/*
+!data/traces/
+data/traces/*
+!data/traces/real/
+data/traces/real/sni_report.json
 secrets/
 *.pcap
 *.pcapng
@@ -25,3 +29,6 @@ __pycache__/
 .venv/
 .pytest_cache/
 .env
+logs/
+# local collection overrides (gateway hostnames, model aliases)
+config/*.local.yaml
